@@ -1,0 +1,30 @@
+@layer components {
+  .sk-dropzone {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem;
+    padding: 1.25rem 1rem; text-align: center; cursor: pointer;
+    border: 1px dashed var(--sk-border-strong); border-radius: var(--sk-radius-lg); background: var(--sk-surface);
+    transition: border-color var(--sk-dur) var(--sk-ease), background-color var(--sk-dur) var(--sk-ease);
+  }
+  .sk-dropzone:hover { background: var(--sk-surface-2); }
+  .sk-dropzone:focus-within { border-color: var(--sk-primary); box-shadow: 0 0 0 3px var(--sk-ring); }
+  .sk-dropzone.is-dragover { border-color: var(--sk-primary); border-style: solid; background: var(--sk-primary-soft); }
+  .sk-dropzone.is-invalid { border-color: var(--sk-danger); }
+  .sk-dropzone input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .sk-dropzone-icon { width: 2rem; height: 2rem; display: grid; place-items: center; margin-bottom: 0.25rem; border-radius: var(--sk-radius); border: 1px solid var(--sk-border); color: var(--sk-muted); background: var(--sk-surface); }
+  .sk-dropzone-icon svg { width: 1rem; height: 1rem; }
+  .sk-dropzone-title { font-weight: 500; }
+  .sk-dropzone-title u { text-underline-offset: 3px; }
+  .sk-dropzone-hint { font-size: var(--sk-text-xs); color: var(--sk-subtle); }
+
+  .sk-upload-list { display: flex; flex-direction: column; gap: 0.375rem; margin-top: 0.5rem; }
+  .sk-upload-item { display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem 0.5rem; border: 1px solid var(--sk-border); border-radius: var(--sk-radius); background: var(--sk-surface); }
+  .sk-upload-item.is-error { border-color: var(--sk-danger-border); background: var(--sk-danger-soft); }
+  .sk-upload-thumb { flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: var(--sk-radius-sm); background: var(--sk-surface-2) center / cover no-repeat; display: grid; place-items: center; color: var(--sk-muted); font-size: 0.625rem; font-weight: 600; text-transform: uppercase; overflow: hidden; }
+  .sk-upload-meta { flex: 1; min-width: 0; }
+  .sk-upload-name { display: block; font-size: var(--sk-text-sm); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sk-upload-size { font-size: var(--sk-text-xs); color: var(--sk-subtle); }
+  .sk-upload-item.is-error .sk-upload-size { color: var(--sk-danger); }
+
+  .sk-progress { height: 0.25rem; width: 100%; border-radius: 9999px; background: var(--sk-surface-3); overflow: hidden; }
+  .sk-progress > span { display: block; height: 100%; background: var(--sk-primary); border-radius: inherit; transition: width 200ms var(--sk-ease); }
+}

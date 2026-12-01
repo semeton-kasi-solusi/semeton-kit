@@ -1,0 +1,26 @@
+@layer components {
+  dialog.sk-modal {
+    width: calc(100% - 2rem); max-width: var(--w, 32rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; overflow: hidden;
+    color: var(--sk-fg); background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-lg); box-shadow: var(--sk-shadow-pop);
+  }
+  dialog.sk-modal[open] { display: flex; flex-direction: column; animation: sk-pop-in 180ms var(--sk-ease); }
+  dialog.sk-modal::backdrop { background: var(--sk-overlay); animation: sk-fade-in 180ms var(--sk-ease); }
+  .sk-modal-sm { --w: 24rem; } .sk-modal-lg { --w: 48rem; } .sk-modal-xl { --w: 64rem; } .sk-modal-full { --w: 96rem; }
+  .sk-modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--sk-border); }
+  .sk-modal-title { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .sk-modal-desc { font-size: var(--sk-text-sm); color: var(--sk-muted); margin-top: 0.125rem; }
+  .sk-modal-body { padding: 1rem; overflow-y: auto; }
+  .sk-modal-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--sk-border); background: var(--sk-surface-2); }
+  .sk-modal-close { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; margin: -0.25rem -0.375rem 0 0; border-radius: var(--sk-radius); color: var(--sk-subtle); cursor: pointer; }
+  .sk-modal-close:hover { background: var(--sk-surface-2); color: var(--sk-fg); }
+  .sk-modal-close svg { width: 1rem; height: 1rem; }
+
+  /* Dialog konfirmasi */
+  .sk-confirm .sk-modal-body { display: flex; gap: 0.875rem; padding: 1.125rem 1.125rem 1rem; }
+  .sk-confirm-icon { flex-shrink: 0; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; background: var(--sk-surface-2); color: var(--sk-muted); }
+  .sk-confirm-icon svg { width: 1.125rem; height: 1.125rem; }
+  .sk-confirm.is-danger .sk-confirm-icon { background: var(--sk-danger-soft); color: var(--sk-danger); }
+  .sk-confirm.is-warning .sk-confirm-icon { background: var(--sk-warning-soft); color: var(--sk-warning); }
+  .sk-confirm .sk-modal-footer { background: transparent; border-top: 0; padding-top: 0; }
+  body:has(dialog.sk-modal[open]) { overflow: hidden; }
+}

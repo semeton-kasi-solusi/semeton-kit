@@ -1,0 +1,64 @@
+/* Tabel: toolbar (search + filter) di atas, tabel dalam kontainer berbingkai, footer info + pagination di bawah. */
+@layer components {
+  .sk-datatable { position: relative; display: flex; flex-direction: column; gap: 0.75rem; }
+  .sk-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .sk-table-toolbar .sk-table-search { flex: 1 1 14rem; max-width: 18rem; }
+  .sk-table-toolbar .sk-spacer { flex: 1; }
+  .sk-table-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-left: auto; }
+
+  .sk-table-wrap { position: relative; width: 100%; overflow-x: auto; background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-lg); box-shadow: var(--sk-shadow-xs); }
+  .sk-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--sk-text); }
+  .sk-table th {
+    height: 2.5rem; padding: 0 0.875rem; text-align: left; white-space: nowrap;
+    background: var(--sk-surface-2); color: var(--sk-muted); font-size: var(--sk-text-sm); font-weight: 500;
+    border-bottom: 1px solid var(--sk-border);
+  }
+  .sk-table thead th:first-child { border-top-left-radius: calc(var(--sk-radius-lg) - 1px); }
+  .sk-table thead th:last-child { border-top-right-radius: calc(var(--sk-radius-lg) - 1px); }
+  .sk-table td { height: 3rem; padding: 0.5rem 0.875rem; border-bottom: 1px solid var(--sk-border); vertical-align: middle; white-space: nowrap; }
+  .sk-table tbody tr:last-child td { border-bottom: 0; }
+  .sk-table tbody tr { transition: background-color var(--sk-dur) var(--sk-ease); }
+  .sk-table tbody tr:hover td { background: color-mix(in oklab, var(--sk-surface-2) 55%, transparent); }
+  .sk-table-striped tbody tr:nth-child(even) td { background: color-mix(in oklab, var(--sk-surface-2) 45%, transparent); }
+  .sk-table-compact td { height: 2.25rem; padding-block: 0.25rem; }
+  .sk-table .is-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .sk-table .is-center { text-align: center; }
+  .sk-table .is-shrink { width: 1%; }
+  .sk-table .is-wrap { white-space: normal; }
+  .sk-table .is-muted { color: var(--sk-muted); }
+  .sk-table .is-actions { width: 1%; text-align: right; padding-right: 0.625rem; }
+  .sk-table tr.is-selected td { background: var(--sk-primary-soft); }
+  .sk-table-empty td { height: auto; padding: 0; }
+
+  .sk-th-sort { display: inline-flex; align-items: center; gap: 0.375rem; color: inherit; font: inherit; cursor: pointer; border-radius: var(--sk-radius-sm); }
+  .sk-th-sort:hover { color: var(--sk-fg); }
+  .sk-th-sort svg { width: 0.875rem; height: 0.875rem; opacity: 0.55; }
+  .sk-th-sort.is-active { color: var(--sk-fg); }
+  .sk-th-sort.is-active svg { opacity: 1; }
+
+  /* Sel "pengguna": avatar + nama + subjudul */
+  .sk-cell-user { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+  .sk-cell-title { display: block; font-weight: 500; color: var(--sk-fg); line-height: 1.3; }
+  .sk-cell-sub { display: block; font-size: var(--sk-text-xs); color: var(--sk-subtle); line-height: 1.35; }
+
+  .sk-table-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: var(--sk-text-sm); color: var(--sk-muted); }
+  .sk-table-footer strong { color: var(--sk-fg); font-weight: 600; }
+  .sk-table-footer .sk-select { width: auto; height: var(--sk-h-sm); font-size: var(--sk-text-sm); }
+  .sk-table-loading { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: color-mix(in oklab, var(--sk-surface) 55%, transparent); border-radius: inherit; }
+
+  /* Pagination: panah berbingkai, angka polos, aktif berlatar abu */
+  .sk-pagination { display: inline-flex; align-items: center; gap: 0.25rem; }
+  .sk-page {
+    min-width: var(--sk-h-sm); height: var(--sk-h-sm); padding-inline: 0.5rem; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: var(--sk-radius); border: 1px solid transparent; background: transparent; color: var(--sk-fg);
+    font-size: var(--sk-text-sm); font-variant-numeric: tabular-nums; cursor: pointer; text-decoration: none;
+    transition: background-color var(--sk-dur) var(--sk-ease);
+  }
+  .sk-page:hover { background: var(--sk-surface-2); }
+  .sk-page.is-active { background: var(--sk-surface-3); font-weight: 600; }
+  .sk-page.is-nav { border-color: var(--sk-border-strong); background: var(--sk-surface); box-shadow: var(--sk-shadow-xs); }
+  .sk-page.is-nav:hover { background: var(--sk-surface-2); }
+  .sk-page.is-gap { pointer-events: none; color: var(--sk-subtle); }
+  .sk-page:disabled, .sk-page.is-disabled { opacity: 0.4; pointer-events: none; }
+  .sk-page svg { width: 1rem; height: 1rem; }
+}

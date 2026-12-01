@@ -1,0 +1,11 @@
+@layer components {
+  .sk-card { background: var(--sk-surface); border: 1px solid var(--sk-border); border-radius: var(--sk-radius-lg); box-shadow: var(--sk-shadow-xs); }
+  .sk-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.875rem 1rem; border-bottom: 1px solid var(--sk-border); }
+  .sk-card-title { font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+  .sk-card-desc { font-size: var(--sk-text-sm); color: var(--sk-muted); margin-top: 0.125rem; }
+  .sk-card-body { padding: 1rem; }
+  .sk-card-footer { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; padding: 0.75rem 1rem; border-top: 1px solid var(--sk-border); background: var(--sk-surface-2); border-radius: 0 0 var(--sk-radius-lg) var(--sk-radius-lg); }
+  .sk-card-flush > .sk-card-body { padding: 0; }
+  .sk-divider { height: 1px; background: var(--sk-border); border: 0; margin-block: 1rem; }
+  .sk-kbd { font-family: var(--sk-font-mono); font-size: 0.6875rem; padding: 0.0625rem 0.3125rem; border: 1px solid var(--sk-border-strong); border-bottom-width: 2px; border-radius: var(--sk-radius-sm); color: var(--sk-muted); }
+}

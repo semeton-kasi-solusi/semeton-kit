@@ -1,0 +1,18 @@
+@layer components {
+  .sk-alert {
+    --a-bg: var(--sk-surface); --a-fg: var(--sk-fg); --a-bd: var(--sk-border); --a-icon: var(--sk-muted);
+    display: flex; gap: 0.625rem; padding: 0.75rem 0.875rem; border: 1px solid var(--a-bd); border-radius: var(--sk-radius);
+    background: var(--a-bg); color: var(--a-fg); font-size: var(--sk-text);
+  }
+  .sk-alert-icon { flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.125rem; color: var(--a-icon); }
+  .sk-alert-content { flex: 1; min-width: 0; }
+  .sk-alert-title { font-weight: 600; line-height: 1.4; }
+  .sk-alert-title + .sk-alert-body { margin-top: 0.125rem; }
+  .sk-alert-body { color: color-mix(in oklab, var(--a-fg) 85%, transparent); }
+  .sk-alert-close { flex-shrink: 0; margin: -0.25rem -0.375rem -0.25rem 0; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: var(--sk-radius-sm); color: var(--a-icon); cursor: pointer; }
+  .sk-alert-close:hover { background: color-mix(in oklab, var(--a-icon) 12%, transparent); }
+  .sk-alert-success { --a-bg: var(--sk-success-soft); --a-fg: var(--sk-success-soft-fg); --a-bd: var(--sk-success-border); --a-icon: var(--sk-success); }
+  .sk-alert-warning { --a-bg: var(--sk-warning-soft); --a-fg: var(--sk-warning-soft-fg); --a-bd: var(--sk-warning-border); --a-icon: var(--sk-warning); }
+  .sk-alert-danger  { --a-bg: var(--sk-danger-soft);  --a-fg: var(--sk-danger-soft-fg);  --a-bd: var(--sk-danger-border);  --a-icon: var(--sk-danger); }
+  .sk-alert-info    { --a-bg: var(--sk-info-soft);    --a-fg: var(--sk-info-soft-fg);    --a-bd: var(--sk-info-border);    --a-icon: var(--sk-info); }
+}

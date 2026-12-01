@@ -1,0 +1,23 @@
+{
+  "name": "semeton-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i resources/css/semeton-kit.css -o dist/semeton-kit.css --minify",
+    "build:js": "node scripts/build-js.mjs",
+    "build": "npm run build:js && npm run build:css",
+    "watch:css": "tailwindcss -i resources/css/semeton-kit.css -o dist/semeton-kit.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "dependencies": {
+    "alpinejs": "^3.17.5",
+    "flatpickr": "^4.6.13",
+    "pdfjs-dist": "^6.5.438",
+    "tom-select": "^2.7.0",
+    "viewerjs": "^1.15.2"
+  }
+}

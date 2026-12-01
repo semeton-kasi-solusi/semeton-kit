@@ -1,0 +1,13 @@
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--sk-border); }
+  html { font-family: var(--sk-font); font-size: 16px; -webkit-font-smoothing: antialiased; }
+  body { background: var(--sk-bg); color: var(--sk-fg); font-size: var(--sk-text); line-height: 1.5; font-feature-settings: "cv11", "ss01"; }
+  :focus-visible { outline: 2px solid var(--sk-ring); outline-offset: 1px; }
+  ::selection { background: color-mix(in oklab, var(--sk-primary) 18%, transparent); }
+  [x-cloak] { display: none !important; }
+  h1, h2, h3, h4 { letter-spacing: -0.015em; font-weight: 600; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

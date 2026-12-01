@@ -1,0 +1,41 @@
+@layer components {
+  .sk-btn {
+    --b-bg: var(--sk-surface); --b-fg: var(--sk-fg); --b-bd: var(--sk-border-strong); --b-hover: var(--sk-surface-2);
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
+    height: var(--sk-h); padding-inline: var(--sk-px); border-radius: var(--sk-radius);
+    border: 1px solid var(--b-bd); background: var(--b-bg); color: var(--b-fg);
+    font-size: var(--sk-text); font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; user-select: none;
+    box-shadow: var(--sk-shadow-xs);
+    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease), color var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur) var(--sk-ease);
+  }
+  .sk-btn:hover { background: var(--b-hover); }
+  .sk-btn:active { transform: translateY(0.5px); }
+  .sk-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--sk-ring); }
+  .sk-btn:disabled, .sk-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .sk-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+  .sk-btn-primary { --b-bg: var(--sk-primary); --b-fg: var(--sk-primary-fg); --b-bd: var(--sk-primary); --b-hover: var(--sk-primary-hover); }
+  .sk-btn-danger  { --b-bg: var(--sk-danger);  --b-fg: #fff; --b-bd: var(--sk-danger);  --b-hover: color-mix(in oklab, var(--sk-danger) 90%, #000); }
+  .sk-btn-success { --b-bg: var(--sk-success); --b-fg: #fff; --b-bd: var(--sk-success); --b-hover: color-mix(in oklab, var(--sk-success) 90%, #000); }
+  .sk-btn-warning { --b-bg: var(--sk-warning); --b-fg: #fff; --b-bd: var(--sk-warning); --b-hover: color-mix(in oklab, var(--sk-warning) 90%, #000); }
+  .sk-btn-soft    { --b-bg: var(--sk-primary-soft); --b-fg: var(--sk-primary-soft-fg); --b-bd: transparent; --b-hover: var(--sk-surface-3); box-shadow: none; }
+  .sk-btn-ghost   { --b-bg: transparent; --b-bd: transparent; --b-hover: var(--sk-surface-2); box-shadow: none; }
+  .sk-btn-link    { --b-bg: transparent; --b-bd: transparent; --b-hover: transparent; box-shadow: none; padding-inline: 0; height: auto; text-decoration: underline; text-underline-offset: 3px; }
+
+  .sk-btn-sm   { height: var(--sk-h-sm); padding-inline: 0.625rem; font-size: var(--sk-text-sm); }
+  .sk-btn-lg   { height: var(--sk-h-lg); padding-inline: 1.125rem; }
+  .sk-btn-icon { width: var(--sk-h); padding-inline: 0; }
+  .sk-btn-icon.sk-btn-sm { width: var(--sk-h-sm); }
+  .sk-btn-block { width: 100%; }
+
+  /* Loading: <button data-loading> (Livewire 3+ menambahkannya otomatis) atau .is-loading */
+  .sk-btn[data-loading], .sk-btn.is-loading { color: transparent !important; pointer-events: none; }
+  .sk-btn[data-loading]::after, .sk-btn.is-loading::after {
+    content: ""; position: absolute; inset: 0; margin: auto; width: 1rem; height: 1rem; border-radius: 9999px;
+    border: 2px solid var(--b-fg); border-right-color: transparent; animation: sk-spin 0.6s linear infinite;
+  }
+
+  .sk-btn-group { display: inline-flex; }
+  .sk-btn-group > .sk-btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
+  .sk-btn-group > .sk-btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+}
