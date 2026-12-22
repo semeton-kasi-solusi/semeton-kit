@@ -1,5 +1,5 @@
 @props([
-    'variant' => null,   // primary | danger | success | warning | soft | ghost | link
+    'variant' => null,   // primary | secondary | danger | success | warning | info | soft | ghost | link
     'size' => null,      // sm | lg
     'icon' => null,      // nama ikon di depan
     'iconEnd' => null,

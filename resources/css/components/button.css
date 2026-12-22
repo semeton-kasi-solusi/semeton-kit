@@ -1,41 +1,61 @@
+/* Bentuk & gaya: atribut data-button di <html> (atau pembungkus / satu tombol). */
+:root { --sk-btn-squircle: 0.75rem; }
+@supports (corner-shape: squircle) { :root { --sk-btn-squircle: 1rem; } }
+:root, [data-button^="squircle"] { --sk-btn-radius: var(--sk-btn-squircle); --sk-btn-corner: squircle; --sk-btn-weight: 600; }
+[data-button^="pill"] { --sk-btn-radius: 9999px; --sk-btn-corner: round; --sk-btn-weight: 500; }
+[data-button] { --sk-btn-bg: initial; --sk-btn-bd: initial; --sk-btn-hover: initial; }
+[data-button$="outline"] { --sk-btn-bg: var(--sk-surface); --sk-btn-bd: var(--sk-border-strong); --sk-btn-hover: var(--sk-surface-2); }
+
 @layer components {
   .sk-btn {
-    --b-bg: var(--sk-surface); --b-fg: var(--sk-fg); --b-bd: var(--sk-border-strong); --b-hover: var(--sk-surface-2);
-    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem;
-    height: var(--sk-h); padding-inline: var(--sk-px); border-radius: var(--sk-radius);
+    --b-bg: var(--sk-btn-bg, var(--sk-surface-3)); --b-fg: var(--sk-fg); --b-bd: var(--sk-btn-bd, transparent); --b-hover: var(--sk-btn-hover, var(--sk-border-strong));
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: var(--sk-h); padding-inline: 1rem; border-radius: var(--sk-btn-radius); corner-shape: var(--sk-btn-corner);
     border: 1px solid var(--b-bd); background: var(--b-bg); color: var(--b-fg);
-    font-size: var(--sk-text); font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; user-select: none;
-    box-shadow: var(--sk-shadow-xs);
-    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease), color var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur) var(--sk-ease);
+    font-size: var(--sk-text); font-weight: var(--sk-btn-weight); line-height: 1; letter-spacing: -0.005em; white-space: nowrap; cursor: pointer; user-select: none;
+    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease), color var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur) var(--sk-ease), transform 120ms var(--sk-ease);
   }
   .sk-btn:hover { background: var(--b-hover); }
-  .sk-btn:active { transform: translateY(0.5px); }
-  .sk-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--sk-ring); }
-  .sk-btn:disabled, .sk-btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .sk-btn:active { transform: scale(0.97); }
+  .sk-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--sk-surface), 0 0 0 4px var(--sk-primary); }
   .sk-btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
 
-  .sk-btn-primary { --b-bg: var(--sk-primary); --b-fg: var(--sk-primary-fg); --b-bd: var(--sk-primary); --b-hover: var(--sk-primary-hover); }
-  .sk-btn-danger  { --b-bg: var(--sk-danger);  --b-fg: #fff; --b-bd: var(--sk-danger);  --b-hover: color-mix(in oklab, var(--sk-danger) 90%, #000); }
-  .sk-btn-success { --b-bg: var(--sk-success); --b-fg: #fff; --b-bd: var(--sk-success); --b-hover: color-mix(in oklab, var(--sk-success) 90%, #000); }
-  .sk-btn-warning { --b-bg: var(--sk-warning); --b-fg: #fff; --b-bd: var(--sk-warning); --b-hover: color-mix(in oklab, var(--sk-warning) 90%, #000); }
-  .sk-btn-soft    { --b-bg: var(--sk-primary-soft); --b-fg: var(--sk-primary-soft-fg); --b-bd: transparent; --b-hover: var(--sk-surface-3); box-shadow: none; }
-  .sk-btn-ghost   { --b-bg: transparent; --b-bd: transparent; --b-hover: var(--sk-surface-2); box-shadow: none; }
-  .sk-btn-link    { --b-bg: transparent; --b-bd: transparent; --b-hover: transparent; box-shadow: none; padding-inline: 0; height: auto; text-decoration: underline; text-underline-offset: 3px; }
+  /* Grup: satu wadah; tandai pilihan aktif dengan aria-pressed="true" atau .is-active */
+  .sk-btn-group { display: inline-flex; gap: 2px; padding: 3px; border-radius: min(var(--sk-btn-radius), 1.25rem); background: var(--sk-surface-3); }
+  :where(.sk-btn-group) > .sk-btn { --b-bg: transparent; --b-bd: transparent; --b-fg: var(--sk-muted); --b-hover: var(--sk-surface-2); height: calc(var(--sk-h) - 6px); border-radius: calc(min(var(--sk-btn-radius), 1.25rem) - 3px); corner-shape: round; }
+  :where(.sk-btn-group) > .sk-btn:is(.is-active, [aria-pressed="true"]) { --b-bg: var(--sk-surface); --b-hover: var(--sk-surface); --b-fg: var(--sk-fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
 
-  .sk-btn-sm   { height: var(--sk-h-sm); padding-inline: 0.625rem; font-size: var(--sk-text-sm); }
-  .sk-btn-lg   { height: var(--sk-h-lg); padding-inline: 1.125rem; }
+  .sk-btn-primary { --b-bg: var(--sk-primary); --b-fg: var(--sk-primary-fg); --b-bd: transparent; --b-hover: var(--sk-primary-hover); }
+  .sk-btn-secondary { --b-bg: var(--sk-secondary); --b-fg: var(--sk-secondary-fg); --b-bd: transparent; --b-hover: var(--sk-secondary-hover); }
+  .sk-btn-success { --b-bg: var(--sk-success); --b-fg: var(--sk-success-fg); --b-bd: transparent; --b-hover: var(--sk-success-hover); }
+  .sk-btn-info { --b-bg: var(--sk-info); --b-fg: var(--sk-info-fg); --b-bd: transparent; --b-hover: var(--sk-info-hover); }
+  .sk-btn-warning { --b-bg: var(--sk-warning); --b-fg: var(--sk-warning-fg); --b-bd: transparent; --b-hover: var(--sk-warning-hover); }
+  .sk-btn-danger { --b-bg: var(--sk-danger); --b-fg: var(--sk-danger-fg); --b-bd: transparent; --b-hover: var(--sk-danger-hover); }
+  .sk-btn-soft { --b-bg: var(--sk-primary-soft); --b-fg: var(--sk-primary-soft-fg); --b-bd: transparent; --b-hover: var(--sk-surface-3); }
+  .sk-btn-ghost { --b-bg: transparent; --b-fg: var(--sk-muted); --b-bd: transparent; --b-hover: var(--sk-surface-2); }
+  .sk-btn-link { --b-bg: transparent; --b-bd: transparent; --b-hover: transparent; padding-inline: 0; height: auto; border-radius: var(--sk-radius-sm); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Outline: hanya primary yang pekat */
+  .sk-btn-secondary:is([data-button$="outline"], [data-button$="outline"] *) { --b-bg: var(--sk-surface); --b-fg: var(--sk-secondary-soft-fg); --b-bd: var(--sk-secondary-border); --b-hover: var(--sk-secondary-soft); }
+  .sk-btn-success:is([data-button$="outline"], [data-button$="outline"] *) { --b-bg: var(--sk-surface); --b-fg: var(--sk-success-soft-fg); --b-bd: var(--sk-success-border); --b-hover: var(--sk-success-soft); }
+  .sk-btn-info:is([data-button$="outline"], [data-button$="outline"] *) { --b-bg: var(--sk-surface); --b-fg: var(--sk-info-soft-fg); --b-bd: var(--sk-info-border); --b-hover: var(--sk-info-soft); }
+  .sk-btn-warning:is([data-button$="outline"], [data-button$="outline"] *) { --b-bg: var(--sk-surface); --b-fg: var(--sk-warning-soft-fg); --b-bd: var(--sk-warning-border); --b-hover: var(--sk-warning-soft); }
+  .sk-btn-danger:is([data-button$="outline"], [data-button$="outline"] *) { --b-bg: var(--sk-surface); --b-fg: var(--sk-danger-soft-fg); --b-bd: var(--sk-danger-border); --b-hover: var(--sk-danger-soft); }
+
+  .sk-btn-sm { height: var(--sk-h-sm); padding-inline: 0.75rem; font-size: var(--sk-text-sm); }
+  .sk-btn-lg { height: var(--sk-h-lg); padding-inline: 1.375rem; font-size: 0.9375rem; }
   .sk-btn-icon { width: var(--sk-h); padding-inline: 0; }
   .sk-btn-icon.sk-btn-sm { width: var(--sk-h-sm); }
   .sk-btn-block { width: 100%; }
 
+  .sk-btn:is(:disabled, [aria-disabled="true"]) { cursor: not-allowed; pointer-events: none; }
+  .sk-btn:is(:disabled, [aria-disabled="true"]):not(.is-loading, [data-loading], .sk-btn-ghost, .sk-btn-link) { background: var(--sk-disabled); border-color: transparent; color: var(--sk-disabled-fg); }
+  .sk-btn:is(.sk-btn-ghost, .sk-btn-link):is(:disabled, [aria-disabled="true"]) { color: var(--sk-disabled-fg); }
+
   /* Loading: <button data-loading> (Livewire 3+ menambahkannya otomatis) atau .is-loading */
-  .sk-btn[data-loading], .sk-btn.is-loading { color: transparent !important; pointer-events: none; }
+  .sk-btn[data-loading], .sk-btn.is-loading { color: transparent !important; opacity: 0.8; pointer-events: none; }
   .sk-btn[data-loading]::after, .sk-btn.is-loading::after {
     content: ""; position: absolute; inset: 0; margin: auto; width: 1rem; height: 1rem; border-radius: 9999px;
     border: 2px solid var(--b-fg); border-right-color: transparent; animation: sk-spin 0.6s linear infinite;
   }
-
-  .sk-btn-group { display: inline-flex; }
-  .sk-btn-group > .sk-btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: -1px; }
-  .sk-btn-group > .sk-btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 }

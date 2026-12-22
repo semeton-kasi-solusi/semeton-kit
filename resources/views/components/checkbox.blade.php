@@ -1,4 +1,5 @@
-@props(['label' => null, 'description' => null, 'name' => null, 'id' => null, 'value' => '1', 'checked' => false, 'error' => null, 'switch' => false])
+{{-- variant: null (kotak) | soft | card | chip --}}
+@props(['label' => null, 'description' => null, 'name' => null, 'id' => null, 'value' => '1', 'checked' => false, 'error' => null, 'switch' => false, 'variant' => null])
 @php
     $f = \Semeton\Kit\Support\Field::make($attributes, $name, $id, $error, $errors ?? null);
     $isArray = str_ends_with($f->name, '[]');
@@ -7,7 +8,7 @@
     $id = $isArray ? $f->id.'-'.\Illuminate\Support\Str::slug((string) $value) : $f->id;
 @endphp
 <div {{ $attributes->only('class')->class(['sk-field']) }}>
-    <label class="sk-check" for="{{ $id }}">
+    <label @class(['sk-check', "is-{$variant}" => $variant && ! $switch]) for="{{ $id }}">
         <input type="checkbox" id="{{ $id }}" value="{{ $value }}"
             @if($f->name && ! $f->wire) name="{{ $f->name }}" @endif
             @checked($isChecked)

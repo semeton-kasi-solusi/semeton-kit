@@ -1,7 +1,7 @@
 @layer base {
   *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--sk-border); }
   html { font-family: var(--sk-font); font-size: 16px; -webkit-font-smoothing: antialiased; }
-  body { background: var(--sk-bg); color: var(--sk-fg); font-size: var(--sk-text); line-height: 1.5; font-feature-settings: "cv11", "ss01"; }
+  body { background: var(--sk-bg); color: var(--sk-fg); font-size: var(--sk-text); line-height: 1.5; }
   :focus-visible { outline: 2px solid var(--sk-ring); outline-offset: 1px; }
   ::selection { background: color-mix(in oklab, var(--sk-primary) 18%, transparent); }
   [x-cloak] { display: none !important; }

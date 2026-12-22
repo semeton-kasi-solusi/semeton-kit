@@ -2,7 +2,7 @@
 
 Komponen UI untuk Laravel (Blade & Livewire) dengan satu tema yang **compact, minimalis, dan modern**, dibangun di atas Tailwind CSS v4 + Alpine.js.
 
-- Satu sumber token tema (warna, radius, kepadatan) dengan palet lembut (muted), mode gelap, dan 6 pilihan aksen.
+- Satu sumber token tema (warna, radius, kepadatan) lengkap, mode gelap, 8 palet, dan 4 gaya tombol.
 - Bekerja di **Blade biasa** (form POST, `old()`, `$errors`) maupun **Livewire** (`wire:model`, `wire:click`, event). Yang sudah diuji: Livewire 4. Livewire 2/3 dirancang kompatibel tetapi belum diuji.
 - Library berat (Tom Select, flatpickr, Viewer.js, PDF.js) dimuat **lazy**: JS dasar hanya ±27 KB.
 
@@ -10,8 +10,10 @@ Komponen UI untuk Laravel (Blade & Livewire) dengan satu tema yang **compact, mi
 
 | Kategori | Komponen |
 |---|---|
-| Dasar | `button`, `card`, `badge`, `alert`, `avatar`, `icon`, `empty`, `spinner`, `skeleton` |
-| Form | `input`, `textarea` (autosize, counter), `select` (native, pencarian, **serverside**, multi, tag, bertingkat), `datepicker` (tanggal, rentang, jam), `checkbox`, `switch`, `radio`, `choice-group`, `upload` (drag & drop, preview, validasi, progress Livewire) |
+| Dasar | `button`, `card` (varian, ikon, gambar, klik, lipat), `stat` (KPI), `badge`, `alert`, `avatar`, `icon`, `empty`, `spinner`, `skeleton` |
+| Teks | `heading`, `text`, `link`, `prose` (konten artikel / hasil editor) |
+| Daftar | `list` + `list-item`, `description-list` + `description-item` (label: nilai) |
+| Form | `input`, `textarea` (autosize, counter), `select` (native, pencarian, **serverside**, multi, tag, bertingkat), `datepicker` (tanggal, rentang, jam), `number`, `editor`, `checkbox`, `switch`, `radio`, `choice-group`, `upload` (drag & drop, preview, validasi, progress Livewire) |
 | Feedback | toast, dialog konfirmasi, overlay loading, tombol loading, `toaster` (flash session) |
 | Navigasi | `app` (shell), `sidebar` + `nav` + `nav-item` (submenu, badge, aktif otomatis), `sidebar-user`, `topbar`, `breadcrumb`, `page-header`, `tabs` + `tab-panel` |
 | Overlay | `modal` (`<dialog>`), `dropdown` + `menu-item`, `filter` ("Label: Nilai ▾") |
@@ -49,7 +51,7 @@ php artisan vendor:publish --tag=semeton-kit-views
 ### 2. Layout
 
 ```blade
-<html lang="id" data-accent="steel">   {{-- opsional: slate | steel | sage | plum | clay; class="dark" untuk mode gelap --}}
+<html lang="id" data-accent="petrol" data-button="squircle">   {{-- keduanya opsional, lihat bagian Tema; class="dark" untuk mode gelap --}}
 <head>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @skStyles
@@ -102,6 +104,46 @@ Jalankan juga `npm i tom-select flatpickr viewerjs` di app agar `@import` CSS pi
 Semua komponen form otomatis membaca `old()` dan `$errors`. Dengan Livewire, cukup ganti `name="x"` menjadi `wire:model="x"`.
 
 Select (Tom Select), datepicker, dan upload dibungkus `wire:ignore`. Di Livewire 3/4, perubahan nilai dari server (reset form, isi awal saat edit) tetap disinkronkan ke kontrol lewat `$wire.$watch`. Untuk select serverside, isi awal butuh `:selected="[id => label]"` agar labelnya tampil. Di Livewire 2 sinkronisasi ini tidak ada: beri `wire:key` baru pada field untuk memaksa inisialisasi ulang.
+
+### Pilihan dan angka
+
+```blade
+{{-- checkbox: bawaan | soft | card | chip --}}
+<x-sk::checkbox name="agree" label="Setuju" variant="soft" />
+
+{{-- radio: bawaan | outline | card | chip | segment --}}
+<x-sk::choice-group label="Periode" name="period" variant="segment" :options="['d' => 'Harian', 'w' => 'Mingguan']" />
+<x-sk::choice-group label="Status" name="status" variant="card" :options="[
+    'tetap' => ['label' => 'Tetap', 'description' => 'Tanpa batas waktu'],
+    'magang' => ['label' => 'Magang', 'disabled' => true],
+]" />
+
+{{-- number: bawaan (panah) | sides | round | plain --}}
+<x-sk::number label="Jumlah cuti" name="days" min="0" max="30" suffix="hari" />
+<x-sk::number label="Peserta" name="people" min="1" variant="sides" />
+```
+
+### Editor teks
+
+Editor ringan tanpa dependency: tebal, miring, garis bawah, coret, judul, daftar, kutipan, tautan, dan undo/redo. Hasil tempel dari Word, Google Docs, atau web dirapikan. Belum ada unggah gambar, tabel, atau kolaborasi; untuk itu pakai TipTap atau TinyMCE. Konten yang dibuka di editor juga hanya menyimpan format di atas, jadi tabel dan gambar dari konten lama akan hilang.
+
+```blade
+<x-sk::editor label="Isi pengumuman" name="body" :value="$post->body" placeholder="Tulis di sini…" required />
+<x-sk::editor label="Catatan" wire:model="notes" min-height="6rem" :toolbar="['bold', 'italic', '|', 'ul', 'link']" />
+```
+
+Nilai yang dikirim berupa HTML dan bisa dipalsukan, jadi selalu bersihkan di server:
+
+```php
+use Semeton\Kit\Support\Html;
+
+$post->body = Html::clean($request->input('body'));   // hanya tag dan tautan yang diizinkan
+$ringkasan = Str::limit(Html::text($post->body), 120); // teks polos
+```
+
+```blade
+<x-sk::prose :html="$post->body" />   {{-- dibersihkan lagi saat ditampilkan --}}
+```
 
 ### Select serverside dan bertingkat
 
@@ -187,6 +229,46 @@ class Employees extends Component
 </x-sk::table>
 <x-sk::pagination :paginator="$rows" livewire :per-page-options="[10, 25, 50]" />
 ```
+
+### Card dan statistik
+
+```blade
+<x-sk::card title="Pegawai" description="248 aktif" icon="users" />
+<x-sk::card variant="soft" title="Catatan">...</x-sk::card>   {{-- soft | outline | elevated | primary | secondary | success | warning | danger | info --}}
+<x-sk::card :image="$berita->foto" image-alt="Kegiatan" :href="route('berita.show', $berita)" :title="$berita->judul">...</x-sk::card>
+<x-sk::card collapsible :open="false" title="Filter lanjutan">...</x-sk::card>
+
+<x-sk::stat label="Pegawai aktif" value="248" icon="users" delta="12%" trend="up" hint="dari bulan lalu" />
+<x-sk::stat label="Keluhan" value="18" icon="warning" variant="danger" delta="4%" trend="up" inverse />   {{-- inverse: naik = buruk --}}
+```
+
+`href` membuat seluruh card bisa diklik dan butuh `title`. Slot `actions`, `header`, dan `footer` tetap tersedia.
+
+### Daftar
+
+```blade
+<x-sk::list variant="bordered">   {{-- kosong = garis pemisah saja | bordered | separated; ordered = bernomor --}}
+    @foreach ($employees as $e)
+        <x-sk::list-item :title="$e->name" :description="$e->position" :avatar="$e->name" meta="Aktif" :href="route('employees.show', $e)" />
+    @endforeach
+</x-sk::list>
+
+<x-sk::description-list :cols="2" :items="['Nama' => $e->name, 'Email' => $e->email]">
+    <x-sk::description-item label="Status"><x-sk::badge variant="success">Aktif</x-sk::badge></x-sk::description-item>
+</x-sk::description-list>
+```
+
+### Typography
+
+```blade
+<x-sk::heading level="2" size="3">Data pegawai</x-sk::heading>   {{-- level = tag h1-h6, size = ukuran tampilan --}}
+<x-sk::text size="lead">Pengantar</x-sk::text>                   {{-- size: lead | sm | xs --}}
+<x-sk::text size="sm" tone="muted">Keterangan</x-sk::text>       {{-- tone: muted | subtle | primary | secondary | success | warning | danger | info --}}
+<x-sk::link href="https://contoh.test" external>Situs</x-sk::link>
+<x-sk::prose :html="$artikel->isi" />
+```
+
+> **Keamanan:** `:html` membersihkan HTML otomatis (lihat [Editor teks](#editor-teks)). Isi slot tidak dibersihkan, jadi jangan mencetak konten pengguna di sana dengan `{!! !!}`.
 
 ### Shell aplikasi: sidebar & navigasi
 
@@ -288,10 +370,15 @@ File Word, Excel, atau PowerPoint dikonversi ke PDF bila LibreOffice terpasang d
 
 Semua nilai ada di [`resources/css/tokens.css`](resources/css/tokens.css):
 
-- Kepadatan: kontrol 36px, teks 14px, radius 6px. Pada layar sentuh, kontrol otomatis 40px.
-- Palet sengaja muted (tidak jenuh): netral abu hangat; status hijau, kuning, merah, biru, dan ungu yang redup.
-- Aksen bawaan lewat `data-accent`: `slate`, `steel` (biru baja), `sage`, `plum`, `clay` (terakota). Tanpa atribut = netral.
-- Ubah `--sk-primary` dan kawan-kawannya untuk warna brand sendiri.
+- Kepadatan: kontrol 38px, teks 14px, radius 6px. Pada layar sentuh, kontrol otomatis 40px.
+- Palet lewat `data-accent`: `petrol` (bawaan), `navy`, `cobalt`, `plum`, `maroon`, `clay`, `olive`, `graphite`. Tiap palet berisi primary, secondary, warning, info, success, danger, dan disabled untuk mode terang dan gelap. Nama lama tetap diterima: `steel` = `navy`, `sage` = `olive`, `slate` = `graphite`.
+- Gaya tombol lewat `data-button`: `squircle` (bawaan), `squircle-outline`, `pill`, `pill-outline`. Pada gaya outline hanya `variant="primary"` yang berwarna pekat. Lengkungan squircle butuh browser yang mendukung `corner-shape`; di browser lain menjadi sudut bulat biasa.
+- Gaya input lewat `data-input`: `line` (bawaan, bergaris tipis) atau `pill` (latar abu lembut, ujung bulat). Berlaku untuk input, textarea, select, datepicker, number, dan filter. Untuk satu isian saja: `<x-sk::input variant="pill" />` (juga `textarea`, `select`, `datepicker`).
+- Sudut input, select, dan pilihan kartu: `--sk-control-radius`.
+- Grup tombol: bungkus dengan `<div class="sk-btn-group">` dan beri `aria-pressed="true"` pada pilihan yang aktif.
+- Font: Figtree, sudah disertakan di package (tanpa CDN). Ganti lewat `--sk-font`.
+- Warna sekunder (`--sk-secondary`): `variant="secondary"` di `button`, `badge`, `card`, dan ikon `stat`; `tone="secondary"` di `text`.
+- Warna brand sendiri: isi `--p-primary` dan `--p-secondary` (mode gelap: `--p-primary-dark`, `--p-secondary-dark`) di `:root`, setelah CSS kit. Warna hover, latar lembut, dan garis dihitung otomatis.
 - Mode gelap: `class="dark"` atau `data-theme="dark"` di `<html>`; `data-theme="auto"` mengikuti sistem.
 - Utilitas Tailwind memakai token yang sama: `bg-surface`, `text-muted`, `border-border`, `bg-primary`, dll.
 

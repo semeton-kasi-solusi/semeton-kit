@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:css": "tailwindcss -i resources/css/semeton-kit.css -o dist/semeton-kit.css --minify",
+    "build:css": "tailwindcss -i resources/css/semeton-kit.css -o dist/semeton-kit.css --minify && node -e \"fs.cpSync('resources/css/fonts', 'dist/fonts', { recursive: true })\"",
     "build:js": "node scripts/build-js.mjs",
     "build": "npm run build:js && npm run build:css",
     "watch:css": "tailwindcss -i resources/css/semeton-kit.css -o dist/semeton-kit.css --watch"
