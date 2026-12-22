@@ -1,0 +1,27 @@
+@layer components {
+  .sk-editor {
+    position: relative; overflow: hidden; background-color: var(--sk-input-bg, var(--sk-surface)); color: var(--sk-fg);
+    border: 1px solid var(--sk-input-bd, var(--sk-border-strong)); border-radius: min(var(--sk-control-radius), 1.25rem); corner-shape: var(--sk-input-corner, squircle);
+    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease), box-shadow var(--sk-dur) var(--sk-ease);
+  }
+  .sk-editor:where(:hover) { border-color: var(--sk-input-hover, var(--sk-subtle)); }
+  .sk-editor:focus-within { background-color: var(--sk-surface); border-color: var(--sk-primary); box-shadow: inset 0 0 0 0.5px var(--sk-primary); }
+  .sk-field:has(> .sk-error) > .sk-editor { border-color: var(--sk-danger); }
+  .sk-field:has(> .sk-error) > .sk-editor:focus-within { box-shadow: inset 0 0 0 0.5px var(--sk-danger); }
+
+  .sk-editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0.375rem; border-bottom: 1px solid var(--sk-border); }
+  .sk-editor-btn { display: grid; place-items: center; min-width: 1.875rem; height: 1.875rem; padding: 0 0.375rem; border: 0; border-radius: 0.5rem; background: none; color: var(--sk-muted); font-size: var(--sk-text-xs); font-weight: 700; cursor: pointer; transition: background-color var(--sk-dur) var(--sk-ease), color var(--sk-dur) var(--sk-ease); }
+  .sk-editor-btn svg { width: 1rem; height: 1rem; }
+  .sk-editor-btn:hover { background: var(--sk-surface-2); color: var(--sk-fg); }
+  .sk-editor-btn[aria-pressed="true"] { background: var(--sk-primary-soft); color: var(--sk-primary-soft-fg); }
+  .sk-editor-btn:focus-visible { outline: 2px solid var(--sk-primary); outline-offset: -2px; }
+  .sk-editor-sep { width: 1px; height: 1.125rem; margin-inline: 0.25rem; background: var(--sk-border); }
+  .sk-editor-link { display: flex; align-items: center; gap: 0.375rem; padding: 0.375rem; border-bottom: 1px solid var(--sk-border); }
+  .sk-editor-link .sk-input { flex: 1; }
+
+  .sk-editor-body { max-width: none; padding: 0.75rem var(--sk-px); overflow-y: auto; font-size: var(--sk-text); outline: none; }
+  .sk-editor-body.is-empty::before { content: attr(data-placeholder); float: left; height: 0; color: var(--sk-subtle); pointer-events: none; }
+  .sk-editor-value { position: absolute; bottom: 0; left: 1rem; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; resize: none; pointer-events: none; }
+  .sk-editor.is-disabled { background-color: var(--sk-disabled); border-color: transparent; color: var(--sk-disabled-fg); }
+  .sk-editor.is-disabled .sk-editor-bar { opacity: 0.5; pointer-events: none; }
+}
