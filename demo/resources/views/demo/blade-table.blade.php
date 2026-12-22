@@ -1,8 +1,5 @@
-<x-layouts.demo title="Tabel Blade">
-    <div class="mb-6">
-        <h1 class="text-2xl font-semibold">Tabel Blade (tanpa JS)</h1>
-        <p class="demo-p" style="margin:0">&lt;x-sk::table&gt; + &lt;x-sk::th&gt; + &lt;x-sk::pagination&gt; dengan form GET biasa, cocok untuk app lama.</p>
-    </div>
+<x-layouts.demo title="Tabel Blade" :breadcrumb="[['label' => 'Data'], ['label' => 'Tabel', 'href' => route('demo.table')], ['label' => 'Tabel Blade']]">
+    <x-sk::page-header title="Tabel Blade (tanpa JS)" description="Komponen table, th, dan pagination dengan form GET biasa, cocok untuk app lama." />
     <div class="sk-datatable">
         <form method="GET" class="sk-table-toolbar">
             <div class="sk-input-group has-start sk-table-search">

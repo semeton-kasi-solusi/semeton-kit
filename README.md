@@ -13,6 +13,7 @@ Komponen UI untuk Laravel (Blade & Livewire) dengan satu tema yang **compact, mi
 | Dasar | `button`, `card`, `badge`, `alert`, `avatar`, `icon`, `empty`, `spinner`, `skeleton` |
 | Form | `input`, `textarea` (autosize, counter), `select` (native, pencarian, **serverside**, multi, tag, bertingkat), `datepicker` (tanggal, rentang, jam), `checkbox`, `switch`, `radio`, `choice-group`, `upload` (drag & drop, preview, validasi, progress Livewire) |
 | Feedback | toast, dialog konfirmasi, overlay loading, tombol loading, `toaster` (flash session) |
+| Navigasi | `app` (shell), `sidebar` + `nav` + `nav-item` (submenu, badge, aktif otomatis), `sidebar-user`, `topbar`, `breadcrumb`, `page-header`, `tabs` + `tab-panel` |
 | Overlay | `modal` (`<dialog>`), `dropdown` + `menu-item`, `filter` ("Label: Nilai ▾") |
 | Data | `datatable` (serverside JSON: search, filter, sort, paginasi), `table` + `th` + `pagination` (Blade/Livewire) |
 | Media | `gallery` (image viewer: zoom, rotate), `file` (preview PDF, gambar, video, Office) |
@@ -181,6 +182,64 @@ class Employees extends Component
 <x-sk::pagination :paginator="$rows" livewire :per-page-options="[10, 25, 50]" />
 ```
 
+### Shell aplikasi: sidebar & navigasi
+
+```blade
+<body>
+<x-sk::app>
+    <x-slot:sidebar>
+        <x-sk::sidebar brand="SIAPIN" :href="route('dashboard')">
+            <x-sk::nav label="Utama">
+                <x-sk::nav-item :href="route('dashboard')" icon="home" label="Dasbor" match="dashboard" />
+                <x-sk::nav-item icon="users" label="Pegawai" badge="12" match="employees.*">
+                    <x-sk::nav-item :href="route('employees.index')" label="Daftar" match="employees.index" />
+                    <x-sk::nav-item :href="route('employees.create')" label="Tambah" match="employees.create" />
+                </x-sk::nav-item>
+            </x-sk::nav>
+            <x-slot:footer>
+                <x-sk::sidebar-user :name="auth()->user()->name" :sub="auth()->user()->email">
+                    <x-sk::menu-item icon="log-out" danger data-sk-confirm="Keluar dari aplikasi?">Keluar</x-sk::menu-item>
+                </x-sk::sidebar-user>
+            </x-slot:footer>
+        </x-sk::sidebar>
+    </x-slot:sidebar>
+
+    <x-slot:topbar>
+        <x-sk::topbar>
+            <x-sk::breadcrumb :items="[['label' => 'Pegawai', 'href' => route('employees.index')], ['label' => 'Ubah']]" />
+            <x-slot:actions> ... </x-slot:actions>
+        </x-sk::topbar>
+    </x-slot:topbar>
+
+    <x-sk::page-header title="Pegawai" description="248 pegawai aktif">
+        <x-slot:actions><x-sk::button variant="primary" icon="plus">Tambah</x-sk::button></x-slot:actions>
+    </x-sk::page-header>
+    ...konten...
+</x-sk::app>
+@skScripts
+</body>
+```
+
+- **Desktop (≥ 1024px):** sidebar 240px; tombol di topbar menciutkannya jadi ikon (56px). Statusnya diingat browser dan dipulihkan sebelum render oleh `@skStyles`, jadi tidak berkedip.
+- **Mode ciut:** label tampil sebagai tooltip, badge menjadi titik, dan klik grup akan melebarkan sidebar.
+- **Layar < 1024px:** sidebar menjadi drawer dengan backdrop; tertutup lewat Esc, klik backdrop, atau saat pindah halaman.
+- **Item aktif:** ditentukan dari `match` (pola `routeIs`/`is`, boleh array) atau dari URL yang sama dengan `href`. Submenu memakai `<details>` bawaan dan terbuka otomatis bila anaknya aktif.
+- **Toggle:** atribut `data-sk-sidebar-toggle` bisa dipasang di tombol mana saja, atau dari JS: `SK.sidebar.toggle()`, `SK.sidebar.collapse(true)`, `SK.sidebar.drawer(false)`.
+- **Livewire `wire:navigate`:** jangan bungkus sidebar dengan `@persist`, karena status aktif dihitung ulang di server tiap halaman.
+
+Tabs:
+
+```blade
+{{-- Sisi klien; hash = sinkron ke #url. variant="pills" untuk gaya segmented --}}
+<x-sk::tabs :tabs="['profil' => 'Profil', 'dokumen' => ['label' => 'Dokumen', 'icon' => 'file', 'badge' => 3]]" hash>
+    <x-sk::tab-panel name="profil">...</x-sk::tab-panel>
+    <x-sk::tab-panel name="dokumen">...</x-sk::tab-panel>
+</x-sk::tabs>
+
+{{-- Berupa link antarhalaman --}}
+<x-sk::tabs :links="[['label' => 'Profil', 'href' => route('x.profile'), 'match' => 'x.profile'], ['label' => 'Dokumen', 'href' => route('x.docs')]]" />
+```
+
 ### Toast, konfirmasi, loading, modal
 
 ```js
@@ -244,7 +303,7 @@ npm run build
 cd demo && composer install && cp .env.example .env && php artisan key:generate && touch database/database.sqlite && php artisan migrate --seed && php artisan vendor:publish --tag=semeton-kit-assets --force && php artisan serve
 ```
 
-Hasil build ada di `dist/` dan di-commit agar app pemakai tidak perlu Node. Halaman demo: `/` (komponen), `/table` (tabel JSON), `/blade-table` (tabel Blade tanpa JS), `/livewire`.
+Hasil build ada di `dist/` dan di-commit agar app pemakai tidak perlu Node. Halaman demo: `/` (komponen), `/navigation` (sidebar, tabs, breadcrumb), `/table` (tabel JSON), `/blade-table` (tabel Blade tanpa JS), `/livewire`.
 
 ## Kompatibilitas
 

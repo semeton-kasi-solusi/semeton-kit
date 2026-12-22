@@ -9,6 +9,7 @@ Route::delete('/employees/{employee}', [DemoController::class, 'destroy'])->name
 Route::get('/table', [DemoController::class, 'table'])->name('demo.table');
 Route::get('/blade-table', [DemoController::class, 'bladeTable'])->name('demo.blade-table');
 Route::get('/livewire', [DemoController::class, 'livewire'])->name('demo.livewire');
+Route::view('/navigation', 'demo.navigation')->name('demo.navigation');
 
 Route::prefix('api')->group(function () {
     Route::get('/employees', [DemoController::class, 'employees'])->name('api.employees');

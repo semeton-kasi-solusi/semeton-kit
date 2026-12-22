@@ -7,7 +7,12 @@ const dropdownBase = (cfg = {}) => ({
   toggle() { this.open ? this.close() : this.show(); },
   show() {
     this.open = true;
-    this.$nextTick(() => { this.position(); this.$refs.menu?.querySelector('.sk-menu-item')?.focus({ preventScroll: true }); });
+    // Ukur ulang setelah menu benar-benar tampil (x-show + teleport), supaya bisa membuka ke atas bila mentok bawah.
+    this.$nextTick(() => {
+      this.position();
+      requestAnimationFrame(() => this.position());
+      this.$refs.menu?.querySelector('.sk-menu-item')?.focus({ preventScroll: true });
+    });
   },
   close(focus = false) { if (!this.open) return; this.open = false; if (focus) this.$refs.trigger?.focus(); },
   position() {

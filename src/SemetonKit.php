@@ -9,7 +9,9 @@ class SemetonKit
     /** <link> CSS hasil build. */
     public static function styles(): string
     {
-        return '<link rel="stylesheet" href="'.e(static::asset('semeton-kit.css')).'">';
+        // Script kecil sebelum render: pulihkan status sidebar agar tidak berkedip.
+        return '<link rel="stylesheet" href="'.e(static::asset('semeton-kit.css')).'">'
+            ."\n<script>try{if(localStorage.getItem('sk-sidebar')==='collapsed')document.documentElement.dataset.skSidebar='collapsed'}catch(e){}</script>";
     }
 
     /**

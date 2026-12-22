@@ -64,7 +64,8 @@ async function renderPdf(dlg, url) {
   const body = dlg.querySelector('[data-body]');
   const tools = dlg.querySelector('[data-tools]');
   const pdfjs = await loadPdfjs();
-  const doc = await pdfjs.getDocument({ url, withCredentials: true }).promise;
+  const task = pdfjs.getDocument({ url, withCredentials: true });
+  const doc = await task.promise;
   let scale = 1;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const fit = async () => {
@@ -132,7 +133,7 @@ async function renderPdf(dlg, url) {
     scale = Math.min(3, Math.max(0.4, scale + (act === 'in' ? 0.2 : -0.2)));
     layout();
   });
-  dlg.addEventListener('close', () => { observer.disconnect(); doc.destroy(); dlg.remove(); });
+  dlg.addEventListener('close', () => { observer.disconnect(); task.destroy?.(); dlg.remove(); });
 }
 
 /**

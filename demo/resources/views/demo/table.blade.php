@@ -1,14 +1,10 @@
-<x-layouts.demo title="Tabel API">
-    <div class="flex items-center justify-between gap-4 mb-6 flex-wrap">
-        <div>
-            <h1 class="text-2xl font-semibold">Pegawai</h1>
-            <p class="demo-p" style="margin:0">&lt;x-sk::datatable&gt;: pencarian, filter, sort, dan paginasi serverside lewat JSON.</p>
-        </div>
-        <div class="demo-row">
+<x-layouts.demo title="Tabel API" :breadcrumb="[['label' => 'Data'], ['label' => 'Tabel', 'href' => route('demo.table')], ['label' => 'Tabel API']]">
+    <x-sk::page-header title="Pegawai" description="Komponen datatable: pencarian, filter, sort, dan paginasi serverside lewat JSON.">
+        <x-slot:actions>
             <x-sk::button icon="download">Ekspor</x-sk::button>
             <x-sk::button variant="primary" icon="plus">Tambah pegawai</x-sk::button>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-sk::page-header>
 
     <x-sk::datatable id="employees" :url="route('api.employees')" entity="pegawai" sync-url search-placeholder="Cari nama, email, nomor…"
         :columns="[

@@ -1,8 +1,5 @@
-<x-layouts.demo title="Komponen">
-    <div class="mb-8">
-        <h1 class="text-2xl font-semibold">Komponen</h1>
-        <p class="demo-p" style="margin:0">Satu tema yang compact dan minimalis untuk Laravel Blade &amp; Livewire. Coba ganti aksen dan mode gelap di kanan atas.</p>
-    </div>
+<x-layouts.demo title="Komponen" :breadcrumb="[['label' => 'Panduan'], ['label' => 'Komponen']]">
+    <x-sk::page-header title="Komponen" description="Satu tema yang compact dan minimalis untuk Laravel Blade & Livewire. Coba ganti aksen dan mode gelap di kanan atas." />
 
     <div class="grid gap-6">
         {{-- Palet --}}

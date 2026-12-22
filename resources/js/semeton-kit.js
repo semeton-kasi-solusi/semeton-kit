@@ -9,15 +9,17 @@ import { toast, setToastPosition } from './core/toast.js';
 import { confirm, confirmOptionsFrom } from './core/confirm.js';
 import { loading } from './core/loading.js';
 import { modal } from './core/modal.js';
+import { sidebar, initSidebar } from './core/sidebar.js';
 import select from './components/select.js';
 import datepicker from './components/datepicker.js';
 import textarea from './components/textarea.js';
 import upload from './components/upload.js';
 import dropdown, { filter } from './components/dropdown.js';
 import datatable from './components/datatable.js';
+import tabs from './components/tabs.js';
 import { viewImages, gallery, preview } from './components/viewer.js';
 
-const SK = (window.SK = { version: '0.1.0', base: BASE.href, toast, confirm, loading, modal, preview, viewImages, setToastPosition });
+const SK = (window.SK = { version: '0.1.0', base: BASE.href, toast, confirm, loading, modal, sidebar, preview, viewImages, setToastPosition });
 
 /* ---------- Alpine ---------- */
 let registered = false;
@@ -32,6 +34,7 @@ const register = (Alpine) => {
   Alpine.data('skFilter', filter);
   Alpine.data('skDatatable', datatable);
   Alpine.data('skGallery', gallery);
+  Alpine.data('skTabs', tabs);
   Alpine.magic('skConfirm', () => confirm);
   Alpine.magic('skToast', () => toast);
 };
@@ -112,6 +115,8 @@ window.addEventListener('sk-toast', (e) => toast(detailOf(e)));
 window.addEventListener('sk-modal-open', (e) => modal.open(detailOf(e).id ?? detailOf(e)));
 window.addEventListener('sk-modal-close', (e) => modal.close(detailOf(e).id));
 window.addEventListener('sk-loading', (e) => (detailOf(e).show === false ? loading.hide() : loading.show(detailOf(e).text)));
+
+initSidebar();
 
 /* ---------- Flash dari session (<x-sk::toaster />) ---------- */
 const flushFlash = () => {
