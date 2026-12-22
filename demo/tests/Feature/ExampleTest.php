@@ -18,4 +18,13 @@ class ExampleTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_every_component_page_renders(): void
+    {
+        foreach (collect(config('components'))->collapse() as $slug => [$title]) {
+            $this->get("/components/{$slug}")->assertOk()->assertSee($title);
+        }
+
+        $this->get('/components/tidak-ada')->assertNotFound();
+    }
 }

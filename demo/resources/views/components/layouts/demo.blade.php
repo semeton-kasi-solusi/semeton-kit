@@ -6,11 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $title ?? 'Semeton Kit' }} · Semeton Kit</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700">
     <script>
         // Terapkan tema sebelum render agar tidak berkedip.
-        (function () { try { if (localStorage.getItem('sk-theme') === 'dark') document.documentElement.classList.add('dark'); var a = localStorage.getItem('sk-accent'); if (a) document.documentElement.dataset.accent = a; } catch (e) {} })();
+        (function () { try { if (localStorage.getItem('sk-theme') === 'dark') document.documentElement.classList.add('dark'); var a = localStorage.getItem('sk-accent'); if (a) document.documentElement.dataset.accent = a; var b = localStorage.getItem('sk-button'); if (b) document.documentElement.dataset.button = b; var i = localStorage.getItem('sk-input'); if (i) document.documentElement.dataset.input = i; } catch (e) {} })();
     </script>
     @skStyles
     <style>
@@ -24,7 +22,12 @@
         <x-slot:sidebar>
             <x-sk::sidebar brand="Semeton Kit" :href="route('demo.components')">
                 <x-sk::nav label="Panduan">
-                    <x-sk::nav-item :href="route('demo.components')" icon="layers" label="Komponen" match="demo.components" />
+                    <x-sk::nav-item icon="layers" label="Komponen" :match="['demo.components', 'demo.component']">
+                        <x-sk::nav-item :href="route('demo.components')" label="Semua komponen" match="demo.components" />
+                        @foreach (collect(config('components'))->collapse() as $slug => [$label])
+                            <x-sk::nav-item :href="route('demo.component', $slug)" :label="$label" />
+                        @endforeach
+                    </x-sk::nav-item>
                     <x-sk::nav-item :href="route('demo.navigation')" icon="compass" label="Navigasi" match="demo.navigation" />
                 </x-sk::nav>
                 <x-sk::nav label="Data">
@@ -58,9 +61,15 @@
             <x-sk::topbar>
                 <x-sk::breadcrumb :items="$breadcrumb ?: [['label' => $title ?? 'Beranda']]" />
                 <x-slot:actions>
-                    <div x-data="{ dark: document.documentElement.classList.contains('dark'), accent: document.documentElement.dataset.accent || 'default' }" class="flex items-center gap-2">
-                        <select class="sk-select sk-input-sm sk-desktop-only" style="width:auto" x-model="accent" x-on:change="document.documentElement.dataset.accent = accent; try { localStorage.setItem('sk-accent', accent) } catch (e) {}" aria-label="Warna aksen">
-                            <option value="default">Netral</option><option value="slate">Slate</option><option value="steel">Biru Baja</option><option value="sage">Sage</option><option value="plum">Plum</option><option value="clay">Terakota</option>
+                    <div x-data="{ dark: document.documentElement.classList.contains('dark'), accent: document.documentElement.dataset.accent || 'petrol', button: document.documentElement.dataset.button || 'squircle', input: document.documentElement.dataset.input || 'line' }" class="flex items-center gap-2">
+                        <select class="sk-select sk-input-sm sk-desktop-only" style="width:auto" x-model="accent" x-on:change="document.documentElement.dataset.accent = accent; try { localStorage.setItem('sk-accent', accent) } catch (e) {}" aria-label="Palet warna">
+                            <option value="petrol">Petrol</option><option value="navy">Navy</option><option value="cobalt">Kobalt</option><option value="plum">Plum</option><option value="maroon">Marun</option><option value="clay">Terakota</option><option value="olive">Zaitun</option><option value="graphite">Grafit</option>
+                        </select>
+                        <select class="sk-select sk-input-sm sk-desktop-only" style="width:auto" x-model="button" x-on:change="document.documentElement.dataset.button = button; try { localStorage.setItem('sk-button', button) } catch (e) {}" aria-label="Gaya tombol">
+                            <option value="squircle">Squircle</option><option value="squircle-outline">Squircle outline</option><option value="pill">Pill</option><option value="pill-outline">Pill outline</option>
+                        </select>
+                        <select class="sk-select sk-input-sm sk-desktop-only" style="width:auto" x-model="input" x-on:change="document.documentElement.dataset.input = input; try { localStorage.setItem('sk-input', input) } catch (e) {}" aria-label="Gaya input">
+                            <option value="line">Input garis</option><option value="pill">Input pill</option>
                         </select>
                         <button type="button" class="sk-btn sk-btn-ghost sk-btn-sm sk-btn-icon" aria-label="Ganti tema" x-on:click="dark = !dark; document.documentElement.classList.toggle('dark', dark); try { localStorage.setItem('sk-theme', dark ? 'dark' : 'light') } catch (e) {}">
                             <x-sk::icon name="moon" x-show="!dark" /><x-sk::icon name="sun" x-show="dark" x-cloak />
@@ -75,6 +84,7 @@
 
         {{ $slot }}
     </x-sk::app>
+    <script>document.querySelector('.sk-nav-sub .is-active')?.scrollIntoView({ block: 'center' });</script>
     @skScripts
     <x-sk::toaster />
 </body>
