@@ -40,6 +40,12 @@ php artisan vendor:publish --tag=semeton-kit-assets --force
 
 Ulangi `vendor:publish` setiap kali package diperbarui. Tag ini juga ikut `laravel-assets`, sehingga terpublikasi otomatis bila `composer.json` app memanggil `@php artisan vendor:publish --tag=laravel-assets --force` di `post-update-cmd`.
 
+Untuk mengubah markup komponen, publikasikan view-nya lalu sunting di `resources/views/vendor/sk/components`. Hapus file yang tidak diubah agar tetap mengikuti versi package:
+
+```bash
+php artisan vendor:publish --tag=semeton-kit-views
+```
+
 ### 2. Layout
 
 ```blade
@@ -303,11 +309,17 @@ npm run build
 cd demo && composer install && cp .env.example .env && php artisan key:generate && touch database/database.sqlite && php artisan migrate --seed && php artisan vendor:publish --tag=semeton-kit-assets --force && php artisan serve
 ```
 
+Test package (Orchestra Testbench):
+
+```bash
+composer install && composer test
+```
+
 Hasil build ada di `dist/` dan di-commit agar app pemakai tidak perlu Node. Halaman demo: `/` (komponen), `/navigation` (sidebar, tabs, breadcrumb), `/table` (tabel JSON), `/blade-table` (tabel Blade tanpa JS), `/livewire`.
 
 ## Kompatibilitas
 
 - PHP ≥ 8.1, Laravel 10–13. Project Laravel 8/9 tidak didukung.
-- Livewire opsional. **Diuji: Laravel 13 + Livewire 4.4** (demo). Livewire 2/3 dan Laravel 10–12 belum diuji.
+- Livewire opsional. **Diuji: Laravel 13 + Livewire 4.4** (demo). Test package dijalankan di Laravel 10–13. Livewire 2/3 belum diuji.
 - Browser modern (ES2022, `<dialog>`, `:has()`).
 - Belum diuji: pratinjau Office (butuh LibreOffice) dan impor CSS sumber ke app Tailwind v4.

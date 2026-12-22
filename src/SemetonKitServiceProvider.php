@@ -18,6 +18,12 @@ class SemetonKitServiceProvider extends ServiceProvider
     {
         $views = __DIR__.'/../resources/views';
 
+        // View hasil publish (--tag=semeton-kit-views) didahulukan agar app bisa meng-override komponen.
+        foreach ((array) config('view.paths') as $path) {
+            if (is_dir($override = $path.'/vendor/sk/components')) {
+                Blade::anonymousComponentPath($override, 'sk');
+            }
+        }
         // <x-sk::button>, <x-sk::input>, ...
         Blade::anonymousComponentPath($views.'/components', 'sk');
         // view('sk::pagination'), dll.

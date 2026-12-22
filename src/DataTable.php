@@ -53,7 +53,7 @@ class DataTable
         return $this;
     }
 
-    /** ['status'] (where =) atau ['year' => fn ($q, $value) => ...] */
+    /** ['status'] (where =, atau whereIn bila nilainya array) atau ['year' => fn ($q, $value) => ...] */
     public function filterable(array $filters): static
     {
         foreach ($filters as $key => $f) {
@@ -86,7 +86,7 @@ class DataTable
     public function apply(array $params): EloquentBuilder|QueryBuilder
     {
         $q = $this->query;
-        $term = trim((string) ($params['q'] ?? ''));
+        $term = trim($this->scalar($params, 'q') ?? '');
 
         if ($term !== '' && $this->searchable) {
             $q->where(function ($w) use ($term) {
@@ -109,14 +109,21 @@ class DataTable
                 continue;
             }
             $f = $this->filters[$key];
-            $f instanceof Closure ? $f($q, $value) : $q->where($f, $value);
+            if ($f instanceof Closure) {
+                $f($q, $value);
+            } elseif (is_array($value)) {
+                $q->whereIn($f, array_filter($value, 'is_scalar'));
+            } else {
+                $q->where($f, $value);
+            }
         }
 
-        $sort = $params['sort'] ?? null;
-        $dir = strtolower((string) ($params['dir'] ?? $this->defaultDir)) === 'desc' ? 'desc' : 'asc';
+        $sort = $this->scalar($params, 'sort');
+        $requestedDir = $this->scalar($params, 'dir');
+        $dir = strtolower($requestedDir ?? $this->defaultDir) === 'desc' ? 'desc' : 'asc';
         if (! $sort || ! array_key_exists($sort, $this->sortable)) {
             $sort = $this->defaultSort;
-            $dir = isset($params['dir']) ? $dir : $this->defaultDir;
+            $dir = $requestedDir !== null ? $dir : $this->defaultDir;
         }
         if ($sort) {
             $col = $this->sortable[$sort] ?? $sort;
@@ -124,6 +131,14 @@ class DataTable
         }
 
         return $q;
+    }
+
+    /** Nilai parameter sebagai string; array dari URL (?q[]=a) diabaikan. */
+    private function scalar(array $params, string $key): ?string
+    {
+        $value = $params[$key] ?? null;
+
+        return is_scalar($value) ? (string) $value : null;
     }
 
     /** Paginasi + format JSON untuk <x-sk::datatable>. */

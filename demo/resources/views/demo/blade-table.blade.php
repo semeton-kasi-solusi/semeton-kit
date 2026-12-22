@@ -4,7 +4,7 @@
         <form method="GET" class="sk-table-toolbar">
             <div class="sk-input-group has-start sk-table-search">
                 <span class="sk-input-icon is-start"><x-sk::icon name="search" /></span>
-                <input type="search" name="q" value="{{ request('q') }}" class="sk-input" placeholder="Cari… (Enter)">
+                <input type="search" name="q" value="{{ is_string(request('q')) ? request('q') : '' }}" class="sk-input" placeholder="Cari… (Enter)">
             </div>
             <div class="sk-table-filters">
                 <x-sk::filter label="Lokasi" name="filter[location]" submit align="end" :options="array_combine(\App\Models\Employee::LOCATIONS, \App\Models\Employee::LOCATIONS)" />

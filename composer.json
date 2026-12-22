@@ -10,6 +10,9 @@
         "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
         "illuminate/database": "^10.0|^11.0|^12.0|^13.0"
     },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0|^11.0"
+    },
     "suggest": {
         "livewire/livewire": "Opsional. Semua komponen mendukung wire:model (Livewire 2, 3, 4)."
     },
@@ -17,6 +20,14 @@
         "psr-4": {
             "Semeton\\Kit\\": "src/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Semeton\\Kit\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
     },
     "extra": {
         "laravel": {

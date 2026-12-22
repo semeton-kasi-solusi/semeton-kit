@@ -7,7 +7,8 @@
 @php
     $model = collect($attributes->getAttributes())->first(fn ($v, $k) => str_starts_with($k, 'wire:model'));
     $key = trim(str_replace(['[', ']'], ['.', ''], (string) ($name ?? $model)), '.');
-    $current = $model ? ($value ?? '') : (string) request()->input($key, $value ?? '');
+    $input = $model ? null : request()->input($key);
+    $current = $model ? ($value ?? '') : (string) (is_scalar($input) ? $input : ($value ?? ''));
     $opts = collect($options)->map(fn ($l, $v) => is_array($l) ? $l : ['value' => (string) $v, 'label' => $l])->values()->all();
 @endphp
 <div class="sk-dropdown" x-data="skFilter(@js(['value' => $current, 'options' => $opts, 'allLabel' => $allLabel, 'submit' => $submit, 'align' => $align]))" x-on:keydown="open && onKey($event)">
