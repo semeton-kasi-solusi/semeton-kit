@@ -1,5 +1,5 @@
 @props([
-    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null, 'required' => false,
+    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null, 'variant' => null, 'required' => false,
     'value' => null, 'placeholder' => 'Pilih tanggal',
     'mode' => 'single',   // single | range | multiple
     'time' => false, 'timeOnly' => false,
@@ -9,7 +9,7 @@
     $f = \Semeton\Kit\Support\Field::make($attributes, $name, $id, $error, $errors ?? null);
     $cfg = array_filter(compact('mode', 'time', 'timeOnly', 'format', 'altFormat', 'min', 'max', 'locale', 'options'), fn ($v) => $v !== null && $v !== false && $v !== []);
 @endphp
-<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')">
+<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')" :data-input="$variant">
     <div wire:ignore x-data="skDatepicker(@js((object) $cfg))" class="sk-input-group has-start">
         <span class="sk-input-icon is-start"><x-sk::icon :name="$timeOnly ? 'clock' : 'calendar'" /></span>
         <input x-ref="input" type="text" id="{{ $f->id }}" placeholder="{{ $placeholder }}" autocomplete="off"

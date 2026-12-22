@@ -1,5 +1,5 @@
 @props([
-    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null,
+    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null, 'variant' => null,
     'type' => 'text', 'value' => null, 'size' => null, 'required' => false,
     'icon' => null, 'iconEnd' => null, 'prefix' => null, 'suffix' => null,
 ])
@@ -8,7 +8,7 @@
     $val = $type === 'password' || $type === 'file' ? null : $f->value($value);
     $grouped = $icon || $iconEnd || $prefix || $suffix;
 @endphp
-<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')">
+<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')" :data-input="$variant">
     @if ($grouped)<div @class(['sk-input-group', 'has-start' => $icon, 'has-end' => $iconEnd])>@endif
         @if ($prefix)<span class="sk-addon is-start">{{ $prefix }}</span>@endif
         @if ($icon)<span class="sk-input-icon is-start"><x-sk::icon :name="$icon" /></span>@endif

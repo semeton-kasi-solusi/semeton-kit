@@ -13,13 +13,15 @@ import { sidebar, initSidebar } from './core/sidebar.js';
 import select from './components/select.js';
 import datepicker from './components/datepicker.js';
 import textarea from './components/textarea.js';
+import editor from './components/editor.js';
+import number from './components/number.js';
 import upload from './components/upload.js';
 import dropdown, { filter } from './components/dropdown.js';
 import datatable from './components/datatable.js';
 import tabs from './components/tabs.js';
 import { viewImages, gallery, preview } from './components/viewer.js';
 
-const SK = (window.SK = { version: '0.1.0', base: BASE.href, toast, confirm, loading, modal, sidebar, preview, viewImages, setToastPosition });
+const SK = (window.SK = { version: '0.2.0', base: BASE.href, toast, confirm, loading, modal, sidebar, preview, viewImages, setToastPosition });
 
 /* ---------- Alpine ---------- */
 let registered = false;
@@ -29,6 +31,8 @@ const register = (Alpine) => {
   Alpine.data('skSelect', select);
   Alpine.data('skDatepicker', datepicker);
   Alpine.data('skTextarea', textarea);
+  Alpine.data('skEditor', editor);
+  Alpine.data('skNumber', number);
   Alpine.data('skUpload', upload);
   Alpine.data('skDropdown', dropdown);
   Alpine.data('skFilter', filter);

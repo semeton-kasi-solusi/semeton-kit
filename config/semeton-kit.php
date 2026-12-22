@@ -14,7 +14,9 @@ return [
     'alpine' => true,
 
     /*
-    | Atribut <html> yang disarankan: data-accent="slate|steel|sage|plum|clay", class="dark" / data-theme="auto".
+    | Atribut <html> yang disarankan: data-accent="petrol|navy|cobalt|plum|maroon|clay|olive|graphite",
+    | data-button="squircle|squircle-outline|pill|pill-outline",
+    | data-input="line|pill", class="dark" / data-theme="auto".
     | Posisi toast: bottom-right | top-right | top-center | bottom-center
     */
     'toast_position' => 'bottom-right',

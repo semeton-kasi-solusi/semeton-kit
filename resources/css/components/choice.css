@@ -1,22 +1,62 @@
 @layer components {
-  .sk-check { display: inline-flex; align-items: flex-start; gap: 0.5rem; cursor: pointer; font-size: var(--sk-text); line-height: 1.25rem; }
+  .sk-check { position: relative; display: inline-flex; align-items: flex-start; gap: 0.625rem; cursor: pointer; font-size: var(--sk-text); line-height: 1.25rem; }
   .sk-check-desc { display: block; font-size: var(--sk-text-xs); color: var(--sk-subtle); line-height: 1.4; }
-  .sk-check:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+  .sk-check:has(input:disabled) { cursor: not-allowed; color: var(--sk-disabled-fg); }
+  .sk-check:has(input:disabled) .sk-check-desc { color: inherit; }
 
+  /* --k-bg latar, --k-bd garis, --k-mk tanda centang/titik */
   .sk-checkbox, .sk-radio {
-    appearance: none; flex-shrink: 0; width: 1rem; height: 1rem; margin-top: 0.125rem; cursor: inherit;
-    background: var(--sk-surface) center / 0.75rem no-repeat; border: 1px solid var(--sk-border-strong); box-shadow: var(--sk-shadow-xs);
-    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease);
+    --k-bg: var(--sk-surface); --k-bd: var(--sk-border-strong); --k-mk: var(--sk-primary-fg);
+    appearance: none; flex-shrink: 0; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; margin: 0; cursor: inherit;
+    background: var(--k-bg); border: 1.5px solid var(--k-bd); color: var(--k-mk);
+    transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease), transform 120ms var(--sk-ease);
   }
-  .sk-checkbox { border-radius: var(--sk-radius-sm); }
+  .sk-checkbox { border-radius: 0.4375rem; }
+  @supports (corner-shape: squircle) { .sk-checkbox { border-radius: 0.5625rem; corner-shape: squircle; } }
   .sk-radio { border-radius: 9999px; }
-  .sk-checkbox:focus-visible, .sk-radio:focus-visible, .sk-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--sk-ring); }
-  .sk-checkbox:checked, .sk-checkbox:indeterminate, .sk-radio:checked { background-color: var(--sk-primary); border-color: var(--sk-primary); }
-  .sk-checkbox:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E"); }
-  .sk-checkbox:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E"); }
-  .sk-radio:checked { background-image: radial-gradient(circle, var(--sk-primary-fg) 0 28%, transparent 32%); background-size: 100%; }
-  .dark .sk-checkbox:checked, [data-theme="dark"] .sk-checkbox:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231c1917' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E"); }
-  .sk-checkbox[aria-invalid="true"], .sk-radio[aria-invalid="true"] { border-color: var(--sk-danger); }
+  .sk-checkbox::before, .sk-radio::before { content: ""; background: currentColor; opacity: 0; transform: scale(0.4); transition: transform 180ms cubic-bezier(0.2, 0, 0, 1.4), opacity 100ms; }
+  .sk-radio::before { width: 0.5rem; height: 0.5rem; border-radius: 9999px; }
+  .sk-checkbox::before { width: 0.875rem; height: 0.875rem; mask: var(--k-ico) center / contain no-repeat;
+    --k-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5'/%3E%3C/svg%3E"); }
+  .sk-checkbox:indeterminate::before { --k-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='%23000' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='M4 8h8'/%3E%3C/svg%3E"); }
+  .sk-check:hover > :is(.sk-checkbox, .sk-radio) { --k-bd: var(--sk-subtle); }
+  .sk-check:active > :is(.sk-checkbox, .sk-radio):not(:disabled) { transform: scale(0.92); }
+  .sk-checkbox:focus-visible, .sk-radio:focus-visible, .sk-switch:focus-visible { outline: 2px solid var(--sk-primary); outline-offset: 2px; }
+  :is(.sk-checkbox, .sk-radio)[aria-invalid="true"][aria-invalid] { --k-bd: var(--sk-danger); }
+  .sk-check > :is(.sk-checkbox:checked, .sk-checkbox:indeterminate, .sk-radio:checked), .sk-checkbox:checked, .sk-checkbox:indeterminate, .sk-radio:checked { --k-bg: var(--sk-primary); --k-bd: var(--sk-primary); }
+  :is(.sk-checkbox:checked, .sk-checkbox:indeterminate, .sk-radio:checked)::before { opacity: 1; transform: none; }
+
+  /* Varian: soft (warna muda), outline (titik warna utama) */
+  .sk-check.is-soft > input:is(:checked, .sk-checkbox:indeterminate):not(:disabled) { --k-bg: color-mix(in srgb, var(--sk-primary) 14%, var(--sk-surface)); --k-mk: var(--sk-primary); }
+  .sk-check.is-outline > input:is(:checked, .sk-checkbox:indeterminate):not(:disabled) { --k-bg: var(--sk-surface); --k-mk: var(--sk-primary); }
+  .sk-check.is-outline > .sk-radio::before { width: 0.625rem; height: 0.625rem; }
+  .sk-check > :is(.sk-checkbox, .sk-radio):disabled:disabled, :is(.sk-checkbox, .sk-radio):disabled:disabled { --k-bg: var(--sk-disabled); --k-bd: var(--sk-border); --k-mk: var(--sk-disabled-fg); }
+
+  /* Varian card: seluruh kotak bisa diklik */
+  .sk-check.is-card { display: flex; padding: 0.75rem 0.875rem; background: var(--sk-surface); border: 1px solid var(--sk-border-strong); border-radius: var(--sk-control-radius); corner-shape: squircle; transition: background-color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease); }
+  .sk-check.is-card > span { font-weight: 500; } .sk-check.is-card .sk-check-desc { font-weight: 400; }
+  .sk-check.is-card > input { order: 2; margin-left: auto; }
+  .sk-check.is-card:hover { border-color: var(--sk-subtle); }
+  .sk-check.is-card:has(:focus-visible) { outline: 2px solid var(--sk-primary); outline-offset: 2px; }
+  .sk-check.is-card > input:focus-visible { outline: none; }
+  .sk-check.is-card:has([aria-invalid="true"]) { border-color: var(--sk-danger); }
+  .sk-check.is-card:has(:checked) { background: var(--sk-primary-soft); border-color: var(--sk-primary); box-shadow: inset 0 0 0 0.5px var(--sk-primary); }
+  .sk-check.is-card:has(:disabled) { background: var(--sk-disabled); border-color: transparent; box-shadow: none; }
+
+  /* Varian chip & segment: kontrol aslinya disembunyikan tetapi tetap bisa difokus */
+  .sk-check:is(.is-chip, .is-segment) { align-items: center; min-height: 2.125rem; padding-inline: 0.875rem; border-radius: 9999px; font-weight: 500; user-select: none; transition: background-color var(--sk-dur) var(--sk-ease), color var(--sk-dur) var(--sk-ease), border-color var(--sk-dur) var(--sk-ease); }
+  .sk-check:is(.is-chip, .is-segment) > input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transform: none; }
+  .sk-check:is(.is-chip, .is-segment):has(:focus-visible) { outline: 2px solid var(--sk-primary); outline-offset: 2px; }
+  .sk-check.is-chip { background: var(--sk-surface); border: 1px solid var(--sk-border-strong); }
+  .sk-check.is-chip:hover { background: var(--sk-surface-2); }
+  .sk-check.is-chip:has([aria-invalid="true"]) { border-color: var(--sk-danger); }
+  .sk-check.is-chip:has(:checked) { background: var(--sk-primary); border-color: var(--sk-primary); color: var(--sk-primary-fg); }
+  .sk-check.is-chip:has(:checked) .sk-check-desc { color: inherit; }
+  .sk-check.is-chip:has(:disabled) { background: var(--sk-disabled); border-color: transparent; color: var(--sk-disabled-fg); }
+  .sk-check.is-segment { min-height: 2rem; padding-inline: 1rem; border-radius: 0.6875rem; color: var(--sk-muted); }
+  .sk-check.is-segment:hover { color: var(--sk-fg); }
+  .sk-check.is-segment:has(:checked) { background: var(--sk-surface); color: var(--sk-fg); box-shadow: 0 1px 2px rgb(0 0 0 / 0.1); }
+  .sk-check.is-segment:has(:disabled) { color: var(--sk-disabled-fg); }
 
   .sk-switch {
     appearance: none; position: relative; flex-shrink: 0; width: 2rem; height: 1.125rem; margin-top: 0.0625rem; border-radius: 9999px; cursor: inherit;
@@ -30,5 +70,11 @@
   .sk-switch:checked::after { transform: translateX(0.875rem); background: var(--sk-primary-fg); }
 
   .sk-choice-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .sk-switch:disabled { opacity: 0.5; }
+
   .sk-choice-group.is-inline { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+  .sk-choice-group.is-chip { flex-direction: row; flex-wrap: wrap; }
+  .sk-choice-group.is-card.is-inline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.5rem; }
+  .sk-choice-group.is-segment { flex-flow: row wrap; gap: 2px; width: fit-content; max-width: 100%; padding: 3px; border-radius: 0.875rem; background: var(--sk-surface-3); }
+  .sk-choice-group.is-segment:has([aria-invalid="true"]) { box-shadow: 0 0 0 1px var(--sk-danger); }
 }

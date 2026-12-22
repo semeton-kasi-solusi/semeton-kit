@@ -1,5 +1,5 @@
 @props([
-    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null, 'required' => false,
+    'label' => null, 'hint' => null, 'name' => null, 'id' => null, 'error' => null, 'variant' => null, 'required' => false,
     'options' => [],          // ['val' => 'Label'] | [['value'=>,'label'=>,'description'=>]] | ['Grup' => ['val' => 'Label']]
     'value' => null,          // nilai terpilih (string|array)
     'selected' => [],         // untuk mode url: ['id' => 'Label'] agar nilai awal tampil
@@ -42,7 +42,7 @@
         'dependsOn' => $dependsOn, 'dependsParam' => $dependsParam, 'params' => $params ?: null, 'minChars' => $minChars ?: null, 'perPage' => $url ? $perPage : null,
     ], fn ($v) => $v !== null && $v !== false);
 @endphp
-<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')">
+<x-sk::field :label="$label" :for="$f->id" :hint="$hint" :error="$f->error" :required="$required" :class="$attributes->get('class')" :data-input="$variant">
     <div @if($enhanced) wire:ignore x-data="skSelect(@js((object) $cfg))" @endif>
         <select id="{{ $f->id }}" @if($enhanced) x-ref="select" @endif
             @if($fieldName) name="{{ $fieldName }}" @endif

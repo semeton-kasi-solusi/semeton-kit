@@ -12,9 +12,25 @@ class DemoController extends Controller
 {
     public function components()
     {
-        return view('demo.components', [
+        return view('demo.components');
+    }
+
+    public function component(string $page)
+    {
+        [$title, $description] = collect(config('components'))->collapse()->get($page) ?? abort(404);
+
+        return view('demo.component', compact('page', 'title', 'description') + [
             'departments' => Department::pluck('name', 'id'),
+            'icons' => $page === 'icon' ? $this->iconNames() : [],
         ]);
+    }
+
+    /** Nama ikon dibaca dari komponen icon milik kit. */
+    private function iconNames(): array
+    {
+        preg_match_all("/^\s*'([a-z0-9-]+)' => '</m", file_get_contents(view()->getFinder()->find('sk::components.icon')), $m);
+
+        return $m[1];
     }
 
     public function submit(Request $request)

@@ -1,58 +1,89 @@
 /*
- * Design tokens. Ganti nilai di :root untuk mengubah seluruh tema.
- * Mode gelap: <html class="dark"> atau <html data-theme="dark">; data-theme="auto" mengikuti sistem.
- * Aksen: <html data-accent="slate|steel|sage|plum|clay"> (default: netral).
+ * Design tokens.
+ * Palet : <html data-accent="petrol|navy|cobalt|plum|maroon|clay|olive|graphite"> (default: petrol).
+ * Tombol: <html data-button="squircle|squircle-outline|pill|pill-outline"> (default: squircle).
+ * Input : <html data-input="line|pill"> (default: line).
+ * Gelap : <html class="dark"> atau <html data-theme="dark">; data-theme="auto" mengikuti sistem.
+ * Warna sendiri: cukup isi --p-primary, --p-secondary, dst. (+ --p-primary-dark, --p-secondary-dark); turunannya dihitung otomatis.
  */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
-/*
- * Palet lembut (muted). Status & aksen sengaja tidak jenuh agar tenang dipandang lama.
- */
-:root {
-  /* Netral (zinc hangat) */
-  --sk-bg: #fafaf9;
-  --sk-surface: #ffffff;
-  --sk-surface-2: #f5f5f4;
-  --sk-surface-3: #e7e5e4;
-  --sk-border: #e7e5e4;
-  --sk-border-strong: #d6d3d1;
-  --sk-fg: #1c1917;
-  --sk-muted: #57534e;
-  --sk-subtle: #78716c;
+/* Palet: warna dasar. Semua cukup kontras untuk teks putih (WCAG AA). slate, steel, dan sage = nama lama. */
+:root, [data-accent="petrol"] {
+  --p-primary: #0f5257; --p-secondary: #a0523a; --p-warning: #8a6a08; --p-info: #3565a8; --p-success: #2f7d4f; --p-danger: #bf3347;
+  --p-primary-dark: #7fbcc0; --p-secondary-dark: #e0a58d;
+}
+[data-accent="navy"], [data-accent="steel"] {
+  --p-primary: #22375c; --p-secondary: #35757c; --p-warning: #9c640f; --p-info: #3565a8; --p-success: #2f7d4f; --p-danger: #b83b3b;
+  --p-primary-dark: #9fb4da; --p-secondary-dark: #8cc3c8;
+}
+[data-accent="cobalt"] {
+  --p-primary: #2f3fa0; --p-secondary: #1f7573; --p-warning: #9c640f; --p-info: #2b6f96; --p-success: #3a7d3f; --p-danger: #b83b3b;
+  --p-primary-dark: #a3aeea; --p-secondary-dark: #86c5c2;
+}
+[data-accent="plum"] {
+  --p-primary: #5f3a63; --p-secondary: #5a6b45; --p-warning: #9c640f; --p-info: #2f6797; --p-success: #25795f; --p-danger: #bd3636;
+  --p-primary-dark: #c9a6cd; --p-secondary-dark: #b4c79f;
+}
+[data-accent="maroon"] {
+  --p-primary: #7a2e3a; --p-secondary: #3f5f78; --p-warning: #8a6a08; --p-info: #1f7391; --p-success: #2f7d4f; --p-danger: #c93024;
+  --p-primary-dark: #dba0a9; --p-secondary-dark: #9dbbd1;
+}
+[data-accent="clay"] {
+  --p-primary: #984a30; --p-secondary: #24606a; --p-warning: #8a6a08; --p-info: #3565a8; --p-success: #2f7d4f; --p-danger: #bf2f4a;
+  --p-primary-dark: #dfa58f; --p-secondary-dark: #8fc0c8;
+}
+[data-accent="olive"], [data-accent="sage"] {
+  --p-primary: #4d5a2a; --p-secondary: #8f4d2d; --p-warning: #8a6a08; --p-info: #2f6797; --p-success: #1f7a63; --p-danger: #bd3636;
+  --p-primary-dark: #b6c48c; --p-secondary-dark: #dca88c;
+}
+[data-accent="graphite"], [data-accent="slate"] {
+  --p-primary: #2b2d33; --p-secondary: #3f55a8; --p-warning: #9c640f; --p-info: #237089; --p-success: #2f7d4f; --p-danger: #b83b3b;
+  --p-primary-dark: #d3d5db; --p-secondary-dark: #a9b6ea;
+}
 
-  /* Primer (default: netral gelap, bukan hitam pekat) */
-  --sk-primary: #292524;
-  --sk-primary-hover: #44403c;
-  --sk-primary-fg: #fafaf9;
-  --sk-primary-soft: #f5f5f4;
-  --sk-primary-soft-fg: #292524;
-
-  /* Status (muted) */
-  --sk-success: #3f8a63;  --sk-success-soft: #eff6f1; --sk-success-soft-fg: #2f6a4b; --sk-success-border: #cfe5d8;
-  --sk-warning: #b7802a;  --sk-warning-soft: #faf4e8; --sk-warning-soft-fg: #855b17; --sk-warning-border: #efdfbd;
-  --sk-danger:  #c0504a;  --sk-danger-soft:  #fbf0ef; --sk-danger-soft-fg:  #9b3a35; --sk-danger-border:  #f0d2cf;
-  --sk-info:    #4a6fa5;  --sk-info-soft:    #eef3f9; --sk-info-soft-fg:    #3a5783; --sk-info-border:    #d3e0ef;
-  --sk-violet:  #7a68a6;  --sk-violet-soft:  #f3f1f8; --sk-violet-soft-fg:  #5d4e87;
-
+/* Terang: turunan dari palet */
+:root, [data-accent] {
+  --sk-bg: color-mix(in srgb, var(--p-primary) 1.5%, #fafafa); --sk-surface: #ffffff; --sk-surface-2: color-mix(in srgb, var(--p-primary) 2.5%, #f5f5f5); --sk-surface-3: color-mix(in srgb, var(--p-primary) 4%, #eaeaea);
+  --sk-border: color-mix(in srgb, var(--p-primary) 4%, #e9e9e9); --sk-border-strong: color-mix(in srgb, var(--p-primary) 6%, #d4d4d4);
+  --sk-fg: color-mix(in srgb, var(--p-primary) 12%, #141414); --sk-muted: color-mix(in srgb, var(--p-primary) 12%, #555555); --sk-subtle: color-mix(in srgb, var(--p-primary) 12%, #6c6c6c);
+  --sk-disabled: color-mix(in srgb, var(--p-primary) 2.5%, #f1f1f1); --sk-disabled-fg: color-mix(in srgb, var(--p-primary) 8%, #929292);
+  --sk-primary: var(--p-primary); --sk-primary-hover: color-mix(in srgb, var(--sk-primary) 85%, #000); --sk-primary-fg: #fff;
+  --sk-primary-soft: color-mix(in srgb, var(--sk-primary) 10%, #fff); --sk-primary-soft-fg: color-mix(in srgb, var(--sk-primary) 86%, #000); --sk-primary-border: color-mix(in srgb, var(--sk-primary) 30%, #fff);
+  --sk-secondary: var(--p-secondary); --sk-secondary-hover: color-mix(in srgb, var(--sk-secondary) 85%, #000); --sk-secondary-fg: #fff;
+  --sk-secondary-soft: color-mix(in srgb, var(--sk-secondary) 10%, #fff); --sk-secondary-soft-fg: color-mix(in srgb, var(--sk-secondary) 86%, #000); --sk-secondary-border: color-mix(in srgb, var(--sk-secondary) 30%, #fff);
+  --sk-warning: var(--p-warning); --sk-warning-hover: color-mix(in srgb, var(--sk-warning) 85%, #000); --sk-warning-fg: #fff;
+  --sk-warning-soft: color-mix(in srgb, var(--sk-warning) 10%, #fff); --sk-warning-soft-fg: color-mix(in srgb, var(--sk-warning) 86%, #000); --sk-warning-border: color-mix(in srgb, var(--sk-warning) 30%, #fff);
+  --sk-info: var(--p-info); --sk-info-hover: color-mix(in srgb, var(--sk-info) 85%, #000); --sk-info-fg: #fff;
+  --sk-info-soft: color-mix(in srgb, var(--sk-info) 10%, #fff); --sk-info-soft-fg: color-mix(in srgb, var(--sk-info) 86%, #000); --sk-info-border: color-mix(in srgb, var(--sk-info) 30%, #fff);
+  --sk-success: var(--p-success); --sk-success-hover: color-mix(in srgb, var(--sk-success) 85%, #000); --sk-success-fg: #fff;
+  --sk-success-soft: color-mix(in srgb, var(--sk-success) 10%, #fff); --sk-success-soft-fg: color-mix(in srgb, var(--sk-success) 86%, #000); --sk-success-border: color-mix(in srgb, var(--sk-success) 30%, #fff);
+  --sk-danger: var(--p-danger); --sk-danger-hover: color-mix(in srgb, var(--sk-danger) 85%, #000); --sk-danger-fg: #fff;
+  --sk-danger-soft: color-mix(in srgb, var(--sk-danger) 10%, #fff); --sk-danger-soft-fg: color-mix(in srgb, var(--sk-danger) 86%, #000); --sk-danger-border: color-mix(in srgb, var(--sk-danger) 30%, #fff);
+  --sk-violet: #6b57ad; --sk-violet-hover: color-mix(in srgb, var(--sk-violet) 85%, #000); --sk-violet-fg: #fff;
+  --sk-violet-soft: color-mix(in srgb, var(--sk-violet) 10%, #fff); --sk-violet-soft-fg: color-mix(in srgb, var(--sk-violet) 86%, #000); --sk-violet-border: color-mix(in srgb, var(--sk-violet) 30%, #fff);
   --sk-ring: color-mix(in oklab, var(--sk-primary) 28%, transparent);
   --sk-ring-danger: color-mix(in oklab, var(--sk-danger) 25%, transparent);
-  --sk-overlay: rgb(28 25 23 / 0.4);
+  --sk-overlay: rgb(20 24 33 / 0.4);
+  --sk-shadow-pop: 0 1px 2px rgb(20 24 33 / 0.04), 0 8px 24px -6px rgb(20 24 33 / 0.1);
+}
 
+:root {
   /* Kepadatan (compact) */
-  --sk-font: "Inter", "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sk-font: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --sk-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --sk-text: 0.875rem;      /* 14px */
   --sk-text-sm: 0.8125rem;  /* 13px */
   --sk-text-xs: 0.75rem;    /* 12px */
-  --sk-h-sm: 1.875rem;      /* 30px */
-  --sk-h: 2.25rem;          /* 36px */
-  --sk-h-lg: 2.75rem;       /* 44px */
-  --sk-px: 0.75rem;
+  --sk-h-sm: 2rem;          /* 32px */
+  --sk-h: 2.375rem;         /* 38px */
+  --sk-h-lg: 2.875rem;      /* 46px */
+  --sk-px: 0.875rem;
   --sk-radius-sm: 0.25rem;
-  --sk-radius: 0.375rem;    /* kontrol */
+  --sk-radius: 0.375rem;    /* menu, alert, elemen kecil */
+  --sk-control-radius: var(--sk-btn-squircle); /* input, select, pilihan kartu */
   --sk-radius-lg: 0.625rem; /* card, modal */
-  --sk-shadow-xs: 0 1px 2px rgb(28 25 23 / 0.04);
-  --sk-shadow-pop: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -6px rgb(28 25 23 / 0.1);
+  --sk-shadow-xs: 0 1px 2px rgb(20 24 33 / 0.04);
   --sk-ease: cubic-bezier(0.2, 0, 0, 1);
   --sk-dur: 150ms;
 }
@@ -62,55 +93,53 @@
   :root { --sk-h-sm: 2.25rem; --sk-h: 2.5rem; }
 }
 
-/* Aksen (muted). <html data-accent="slate|steel|sage|plum|clay"> */
-[data-accent="slate"] { --sk-primary: #475569; --sk-primary-hover: #3b4757; --sk-primary-fg: #fff; --sk-primary-soft: #f1f3f6; --sk-primary-soft-fg: #3b4757; }
-[data-accent="steel"] { --sk-primary: #3f5f8a; --sk-primary-hover: #344f74; --sk-primary-fg: #fff; --sk-primary-soft: #eef2f8; --sk-primary-soft-fg: #344f74; }
-[data-accent="sage"]  { --sk-primary: #4d7565; --sk-primary-hover: #405f53; --sk-primary-fg: #fff; --sk-primary-soft: #eff5f2; --sk-primary-soft-fg: #3d5d50; }
-[data-accent="plum"]  { --sk-primary: #6d5a8e; --sk-primary-hover: #5b4b77; --sk-primary-fg: #fff; --sk-primary-soft: #f4f1f8; --sk-primary-soft-fg: #574872; }
-[data-accent="clay"]  { --sk-primary: #9a5f45; --sk-primary-hover: #82503a; --sk-primary-fg: #fff; --sk-primary-soft: #f9f1ed; --sk-primary-soft-fg: #7a4a35; }
-
-/* Gelap: abu hangat, bukan hitam pekat; teks tidak putih murni. */
-.dark, [data-theme="dark"] {
+/* Gelap: abu dengan sedikit warna primer; teks tidak putih murni. */
+.dark, [data-theme="dark"], .dark [data-accent], [data-theme="dark"] [data-accent] {
   color-scheme: dark;
-  --sk-bg: #121110;
-  --sk-surface: #1a1918;
-  --sk-surface-2: #222120;
-  --sk-surface-3: #2e2c2a;
-  --sk-border: #2e2c2a;
-  --sk-border-strong: #3d3a37;
-  --sk-fg: #e7e5e4;
-  --sk-muted: #a8a29e;
-  --sk-subtle: #8a847f;
-  --sk-primary: #d6d3d1;
-  --sk-primary-hover: #e7e5e4;
-  --sk-primary-fg: #1c1917;
-  --sk-primary-soft: #2e2c2a;
-  --sk-primary-soft-fg: #e7e5e4;
-  --sk-success: #6fae8b; --sk-success-soft: rgb(111 174 139 / 0.12); --sk-success-soft-fg: #93c4a8; --sk-success-border: rgb(111 174 139 / 0.25);
-  --sk-warning: #d0a35a; --sk-warning-soft: rgb(208 163 90 / 0.12);  --sk-warning-soft-fg: #dcbb85; --sk-warning-border: rgb(208 163 90 / 0.25);
-  --sk-danger:  #d8807a; --sk-danger-soft:  rgb(216 128 122 / 0.12); --sk-danger-soft-fg:  #e3a39e; --sk-danger-border:  rgb(216 128 122 / 0.25);
-  --sk-info:    #7f9fcc; --sk-info-soft:    rgb(127 159 204 / 0.12); --sk-info-soft-fg:    #a5bddf; --sk-info-border:    rgb(127 159 204 / 0.25);
-  --sk-violet:  #a493c9; --sk-violet-soft:  rgb(164 147 201 / 0.14); --sk-violet-soft-fg:  #c1b5dc;
+  --sk-bg: color-mix(in srgb, var(--p-primary) 6%, #0f1012); --sk-surface: color-mix(in srgb, var(--p-primary) 8%, #17181b); --sk-surface-2: color-mix(in srgb, var(--p-primary) 9%, #1f2024); --sk-surface-3: color-mix(in srgb, var(--p-primary) 10%, #2b2d32);
+  --sk-border: color-mix(in srgb, var(--p-primary) 10%, #2b2d32); --sk-border-strong: color-mix(in srgb, var(--p-primary) 10%, #3b3d43);
+  --sk-fg: #e7e8ea; --sk-muted: #a6a8ae; --sk-subtle: #8e9199;
+  --sk-disabled: color-mix(in srgb, var(--p-primary) 8%, #222327); --sk-disabled-fg: #72757d;
+  --sk-primary: var(--p-primary-dark); --sk-primary-hover: color-mix(in srgb, var(--sk-primary) 75%, #fff); --sk-primary-fg: #141519;
+  --sk-primary-soft: color-mix(in srgb, var(--sk-primary) 14%, transparent); --sk-primary-soft-fg: color-mix(in srgb, var(--sk-primary) 75%, #fff); --sk-primary-border: color-mix(in srgb, var(--sk-primary) 30%, transparent);
+  --sk-secondary: var(--p-secondary-dark); --sk-secondary-hover: color-mix(in srgb, var(--sk-secondary) 75%, #fff); --sk-secondary-fg: #141519;
+  --sk-secondary-soft: color-mix(in srgb, var(--sk-secondary) 14%, transparent); --sk-secondary-soft-fg: color-mix(in srgb, var(--sk-secondary) 75%, #fff); --sk-secondary-border: color-mix(in srgb, var(--sk-secondary) 30%, transparent);
+  --sk-warning: #d0a35a; --sk-warning-hover: color-mix(in srgb, var(--sk-warning) 75%, #fff); --sk-warning-fg: #141519;
+  --sk-warning-soft: color-mix(in srgb, var(--sk-warning) 14%, transparent); --sk-warning-soft-fg: color-mix(in srgb, var(--sk-warning) 75%, #fff); --sk-warning-border: color-mix(in srgb, var(--sk-warning) 30%, transparent);
+  --sk-info: #7f9fcc; --sk-info-hover: color-mix(in srgb, var(--sk-info) 75%, #fff); --sk-info-fg: #141519;
+  --sk-info-soft: color-mix(in srgb, var(--sk-info) 14%, transparent); --sk-info-soft-fg: color-mix(in srgb, var(--sk-info) 75%, #fff); --sk-info-border: color-mix(in srgb, var(--sk-info) 30%, transparent);
+  --sk-success: #6fae8b; --sk-success-hover: color-mix(in srgb, var(--sk-success) 75%, #fff); --sk-success-fg: #141519;
+  --sk-success-soft: color-mix(in srgb, var(--sk-success) 14%, transparent); --sk-success-soft-fg: color-mix(in srgb, var(--sk-success) 75%, #fff); --sk-success-border: color-mix(in srgb, var(--sk-success) 30%, transparent);
+  --sk-danger: #d8807a; --sk-danger-hover: color-mix(in srgb, var(--sk-danger) 75%, #fff); --sk-danger-fg: #141519;
+  --sk-danger-soft: color-mix(in srgb, var(--sk-danger) 14%, transparent); --sk-danger-soft-fg: color-mix(in srgb, var(--sk-danger) 75%, #fff); --sk-danger-border: color-mix(in srgb, var(--sk-danger) 30%, transparent);
+  --sk-violet: #a493c9; --sk-violet-hover: color-mix(in srgb, var(--sk-violet) 75%, #fff); --sk-violet-fg: #141519;
+  --sk-violet-soft: color-mix(in srgb, var(--sk-violet) 14%, transparent); --sk-violet-soft-fg: color-mix(in srgb, var(--sk-violet) 75%, #fff); --sk-violet-border: color-mix(in srgb, var(--sk-violet) 30%, transparent);
+  --sk-ring: color-mix(in oklab, var(--sk-primary) 28%, transparent); --sk-ring-danger: color-mix(in oklab, var(--sk-danger) 25%, transparent);
   --sk-overlay: rgb(0 0 0 / 0.55);
   --sk-shadow-pop: 0 0 0 1px var(--sk-border), 0 12px 32px -8px rgb(0 0 0 / 0.5);
 }
-.dark[data-accent="slate"], [data-theme="dark"][data-accent="slate"] { --sk-primary: #94a3b8; --sk-primary-hover: #a9b5c6; --sk-primary-fg: #141618; --sk-primary-soft: rgb(148 163 184 / 0.14); --sk-primary-soft-fg: #c3ccd8; }
-.dark[data-accent="steel"], [data-theme="dark"][data-accent="steel"] { --sk-primary: #8aa6cf; --sk-primary-hover: #9fb6d8; --sk-primary-fg: #12161c; --sk-primary-soft: rgb(138 166 207 / 0.14); --sk-primary-soft-fg: #b4c7e3; }
-.dark[data-accent="sage"],  [data-theme="dark"][data-accent="sage"]  { --sk-primary: #8fb8a6; --sk-primary-hover: #a3c5b6; --sk-primary-fg: #121815; --sk-primary-soft: rgb(143 184 166 / 0.14); --sk-primary-soft-fg: #b5d2c5; }
-.dark[data-accent="plum"],  [data-theme="dark"][data-accent="plum"]  { --sk-primary: #ab9acb; --sk-primary-hover: #bbadd5; --sk-primary-fg: #17141c; --sk-primary-soft: rgb(171 154 203 / 0.15); --sk-primary-soft-fg: #cbc0e0; }
-.dark[data-accent="clay"],  [data-theme="dark"][data-accent="clay"]  { --sk-primary: #cf9a80; --sk-primary-hover: #d9ab95; --sk-primary-fg: #1c1410; --sk-primary-soft: rgb(207 154 128 / 0.14); --sk-primary-soft-fg: #e2bba8; }
-
 @media (prefers-color-scheme: dark) {
-  [data-theme="auto"] {
+  [data-theme="auto"], [data-theme="auto"] [data-accent] {
     color-scheme: dark;
-    --sk-bg: #121110; --sk-surface: #1a1918; --sk-surface-2: #222120; --sk-surface-3: #2e2c2a;
-    --sk-border: #2e2c2a; --sk-border-strong: #3d3a37; --sk-fg: #e7e5e4; --sk-muted: #a8a29e; --sk-subtle: #8a847f;
-    --sk-primary: #d6d3d1; --sk-primary-hover: #e7e5e4; --sk-primary-fg: #1c1917; --sk-primary-soft: #2e2c2a; --sk-primary-soft-fg: #e7e5e4;
-    --sk-success: #6fae8b; --sk-success-soft: rgb(111 174 139 / 0.12); --sk-success-soft-fg: #93c4a8; --sk-success-border: rgb(111 174 139 / 0.25);
-    --sk-warning: #d0a35a; --sk-warning-soft: rgb(208 163 90 / 0.12); --sk-warning-soft-fg: #dcbb85; --sk-warning-border: rgb(208 163 90 / 0.25);
-    --sk-danger: #d8807a; --sk-danger-soft: rgb(216 128 122 / 0.12); --sk-danger-soft-fg: #e3a39e; --sk-danger-border: rgb(216 128 122 / 0.25);
-    --sk-info: #7f9fcc; --sk-info-soft: rgb(127 159 204 / 0.12); --sk-info-soft-fg: #a5bddf; --sk-info-border: rgb(127 159 204 / 0.25);
-    --sk-violet: #a493c9; --sk-violet-soft: rgb(164 147 201 / 0.14); --sk-violet-soft-fg: #c1b5dc;
+    --sk-bg: color-mix(in srgb, var(--p-primary) 6%, #0f1012); --sk-surface: color-mix(in srgb, var(--p-primary) 8%, #17181b); --sk-surface-2: color-mix(in srgb, var(--p-primary) 9%, #1f2024); --sk-surface-3: color-mix(in srgb, var(--p-primary) 10%, #2b2d32);
+    --sk-border: color-mix(in srgb, var(--p-primary) 10%, #2b2d32); --sk-border-strong: color-mix(in srgb, var(--p-primary) 10%, #3b3d43);
+    --sk-fg: #e7e8ea; --sk-muted: #a6a8ae; --sk-subtle: #8e9199;
+    --sk-disabled: color-mix(in srgb, var(--p-primary) 8%, #222327); --sk-disabled-fg: #72757d;
+    --sk-primary: var(--p-primary-dark); --sk-primary-hover: color-mix(in srgb, var(--sk-primary) 75%, #fff); --sk-primary-fg: #141519;
+    --sk-primary-soft: color-mix(in srgb, var(--sk-primary) 14%, transparent); --sk-primary-soft-fg: color-mix(in srgb, var(--sk-primary) 75%, #fff); --sk-primary-border: color-mix(in srgb, var(--sk-primary) 30%, transparent);
+    --sk-secondary: var(--p-secondary-dark); --sk-secondary-hover: color-mix(in srgb, var(--sk-secondary) 75%, #fff); --sk-secondary-fg: #141519;
+    --sk-secondary-soft: color-mix(in srgb, var(--sk-secondary) 14%, transparent); --sk-secondary-soft-fg: color-mix(in srgb, var(--sk-secondary) 75%, #fff); --sk-secondary-border: color-mix(in srgb, var(--sk-secondary) 30%, transparent);
+    --sk-warning: #d0a35a; --sk-warning-hover: color-mix(in srgb, var(--sk-warning) 75%, #fff); --sk-warning-fg: #141519;
+    --sk-warning-soft: color-mix(in srgb, var(--sk-warning) 14%, transparent); --sk-warning-soft-fg: color-mix(in srgb, var(--sk-warning) 75%, #fff); --sk-warning-border: color-mix(in srgb, var(--sk-warning) 30%, transparent);
+    --sk-info: #7f9fcc; --sk-info-hover: color-mix(in srgb, var(--sk-info) 75%, #fff); --sk-info-fg: #141519;
+    --sk-info-soft: color-mix(in srgb, var(--sk-info) 14%, transparent); --sk-info-soft-fg: color-mix(in srgb, var(--sk-info) 75%, #fff); --sk-info-border: color-mix(in srgb, var(--sk-info) 30%, transparent);
+    --sk-success: #6fae8b; --sk-success-hover: color-mix(in srgb, var(--sk-success) 75%, #fff); --sk-success-fg: #141519;
+    --sk-success-soft: color-mix(in srgb, var(--sk-success) 14%, transparent); --sk-success-soft-fg: color-mix(in srgb, var(--sk-success) 75%, #fff); --sk-success-border: color-mix(in srgb, var(--sk-success) 30%, transparent);
+    --sk-danger: #d8807a; --sk-danger-hover: color-mix(in srgb, var(--sk-danger) 75%, #fff); --sk-danger-fg: #141519;
+    --sk-danger-soft: color-mix(in srgb, var(--sk-danger) 14%, transparent); --sk-danger-soft-fg: color-mix(in srgb, var(--sk-danger) 75%, #fff); --sk-danger-border: color-mix(in srgb, var(--sk-danger) 30%, transparent);
+    --sk-violet: #a493c9; --sk-violet-hover: color-mix(in srgb, var(--sk-violet) 75%, #fff); --sk-violet-fg: #141519;
+    --sk-violet-soft: color-mix(in srgb, var(--sk-violet) 14%, transparent); --sk-violet-soft-fg: color-mix(in srgb, var(--sk-violet) 75%, #fff); --sk-violet-border: color-mix(in srgb, var(--sk-violet) 30%, transparent);
+    --sk-ring: color-mix(in oklab, var(--sk-primary) 28%, transparent); --sk-ring-danger: color-mix(in oklab, var(--sk-danger) 25%, transparent);
     --sk-overlay: rgb(0 0 0 / 0.55);
     --sk-shadow-pop: 0 0 0 1px var(--sk-border), 0 12px 32px -8px rgb(0 0 0 / 0.5);
   }
@@ -129,11 +158,15 @@
   --color-subtle: var(--sk-subtle);
   --color-primary: var(--sk-primary);
   --color-primary-fg: var(--sk-primary-fg);
+  --color-secondary: var(--sk-secondary);
+  --color-secondary-fg: var(--sk-secondary-fg);
   --color-success: var(--sk-success);
   --color-warning: var(--sk-warning);
   --color-danger: var(--sk-danger);
   --color-info: var(--sk-info);
   --color-violet: var(--sk-violet);
+  --color-disabled: var(--sk-disabled);
+  --color-disabled-fg: var(--sk-disabled-fg);
   --radius-md: var(--sk-radius);
   --radius-lg: var(--sk-radius-lg);
   --shadow-xs: var(--sk-shadow-xs);

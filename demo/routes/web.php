@@ -4,6 +4,7 @@ use App\Http\Controllers\DemoController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DemoController::class, 'components'])->name('demo.components');
+Route::get('/components/{page}', [DemoController::class, 'component'])->name('demo.component');
 Route::post('/form', [DemoController::class, 'submit'])->name('demo.submit');
 Route::delete('/employees/{employee}', [DemoController::class, 'destroy'])->name('demo.destroy');
 Route::get('/table', [DemoController::class, 'table'])->name('demo.table');

@@ -6,6 +6,7 @@
   }
   .sk-badge-dot::before { content: ""; width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: currentColor; }
   .sk-badge-primary { background: var(--sk-primary-soft); color: var(--sk-primary-soft-fg); border-color: transparent; }
+  .sk-badge-secondary { background: var(--sk-secondary-soft); color: var(--sk-secondary-soft-fg); border-color: transparent; }
   .sk-badge-success { background: var(--sk-success-soft); color: var(--sk-success-soft-fg); border-color: transparent; }
   .sk-badge-warning { background: var(--sk-warning-soft); color: var(--sk-warning-soft-fg); border-color: transparent; }
   .sk-badge-danger  { background: var(--sk-danger-soft);  color: var(--sk-danger-soft-fg);  border-color: transparent; }
