@@ -33,7 +33,7 @@ composer config repositories.semeton-kit vcs git@github.com:semeton-kasi-solusi/
 ```
 
 ```bash
-composer require semeton/kit:dev-main
+composer require "semeton/kit:^0.3"
 ```
 
 ```bash
@@ -88,6 +88,14 @@ composer update semeton/kit
 ```bash
 php artisan semeton-kit:install
 ```
+
+`composer update` hanya menaikkan versi dalam batas yang tertulis di `composer.json`. Untuk pindah dari `^0.2` atau `dev-main` ke versi 0.3, ganti perintah pertama dengan:
+
+```bash
+composer require "semeton/kit:^0.3"
+```
+
+Perubahan tiap versi ada di [catatan rilis](https://github.com/semeton-kasi-solusi/semeton-kit/releases).
 
 Kode, config, dan view yang sudah dipublikasikan tidak diubah. Aset juga ikut tag `laravel-assets`, sehingga terpublikasi otomatis bila `composer.json` app memanggil `@php artisan vendor:publish --tag=laravel-assets --force` di `post-update-cmd` (bawaan Laravel). Pada app seperti itu, `semeton-kit:install` cukup dijalankan sekali.
 

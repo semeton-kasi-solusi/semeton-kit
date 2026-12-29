@@ -6,7 +6,7 @@ Semua perintah dijalankan dari root project Laravel, kecuali bagian [Mengembangk
 
 ```bash
 composer config repositories.semeton-kit vcs git@github.com:semeton-kasi-solusi/semeton-kit.git
-composer require semeton/kit:dev-main
+composer require "semeton/kit:^0.3"
 php artisan semeton-kit:install
 ```
 
@@ -18,6 +18,13 @@ Setelah itu, tambahkan `@skStyles`, `@skScripts`, dan `<x-sk::toaster />` ke lay
 
 ```bash
 composer update semeton/kit
+php artisan semeton-kit:install
+```
+
+Bila `composer.json` masih memakai `^0.2` atau `dev-main`, pindah ke versi 0.3 dengan:
+
+```bash
+composer require "semeton/kit:^0.3"
 php artisan semeton-kit:install
 ```
 
