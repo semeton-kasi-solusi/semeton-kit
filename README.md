@@ -20,7 +20,7 @@ Komponen UI untuk Laravel (Blade & Livewire) dengan satu tema yang **compact, mi
 | Data | `datatable` (serverside JSON: search, filter, sort, paginasi), `table` + `th` + `pagination` (Blade/Livewire) |
 | Media | `gallery` (image viewer: zoom, rotate), `file` (preview PDF, gambar, video, Office) |
 
-Demo lengkap ada di folder [`demo/`](demo).
+Demo lengkap ada di folder [`demo/`](demo). Daftar semua perintah ada di [`PERINTAH.md`](PERINTAH.md).
 
 ## Pemasangan
 
