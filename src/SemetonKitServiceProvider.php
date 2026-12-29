@@ -5,6 +5,7 @@ namespace Semeton\Kit;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Semeton\Kit\Console\InstallCommand;
 use Semeton\Kit\Http\Controllers\PreviewController;
 
 class SemetonKitServiceProvider extends ServiceProvider
@@ -39,6 +40,7 @@ class SemetonKitServiceProvider extends ServiceProvider
         }
 
         if ($this->app->runningInConsole()) {
+            $this->commands([InstallCommand::class]);
             $this->publishes([__DIR__.'/../dist' => public_path(config('semeton-kit.asset_path', 'vendor/semeton-kit'))], ['semeton-kit-assets', 'laravel-assets']);
             $this->publishes([__DIR__.'/../config/semeton-kit.php' => config_path('semeton-kit.php')], 'semeton-kit-config');
             $this->publishes([$views => resource_path('views/vendor/sk')], 'semeton-kit-views');
