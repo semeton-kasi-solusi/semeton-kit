@@ -26,26 +26,26 @@ Demo lengkap ada di folder [`demo/`](demo).
 
 ### 1. Tambahkan package
 
-Package belum dipublikasikan ke Packagist. Pasang lewat path repository (atau VCS repository bila sudah di Git remote):
+Package belum dipublikasikan ke Packagist, jadi daftarkan repositorinya dulu:
+
+```bash
+composer config repositories.semeton-kit vcs git@github.com:semeton-kasi-solusi/semeton-kit.git
+```
+
+```bash
+composer require semeton/kit:dev-main
+```
+
+```bash
+php artisan semeton-kit:install
+```
+
+Perintah terakhir mempublikasikan aset dan memasang [panduan untuk AI agent](#ai-agent). Aman dijalankan berulang.
+
+Untuk mengembangkan package bersama app di mesin yang sama, pakai path repository dan `composer require "semeton/kit:@dev"`:
 
 ```bash
 composer config repositories.semeton-kit '{"type":"path","url":"../semeton-kit","options":{"symlink":true}}'
-```
-
-```bash
-composer require "semeton/kit:@dev"
-```
-
-```bash
-php artisan vendor:publish --tag=semeton-kit-assets --force
-```
-
-Ulangi `vendor:publish` setiap kali package diperbarui. Tag ini juga ikut `laravel-assets`, sehingga terpublikasi otomatis bila `composer.json` app memanggil `@php artisan vendor:publish --tag=laravel-assets --force` di `post-update-cmd`.
-
-Untuk mengubah markup komponen, publikasikan view-nya lalu sunting di `resources/views/vendor/sk/components`. Hapus file yang tidak diubah agar tetap mengikuti versi package:
-
-```bash
-php artisan vendor:publish --tag=semeton-kit-views
 ```
 
 ### 2. Layout
@@ -78,6 +78,34 @@ Agar utilitas Tailwind app memakai token yang sama, impor CSS sumbernya **mengga
 Jalankan juga `npm i tom-select flatpickr viewerjs` di app agar `@import` CSS pihak ketiga dapat di-resolve. JS tetap dari `@skScripts`.
 
 > **Catatan untuk halaman Bootstrap lama:** `semeton-kit.css` membawa preflight (reset) Tailwind. Jangan dicampur di halaman yang masih memakai Bootstrap. Pakai untuk halaman baru atau yang sudah dimigrasi.
+
+## Memperbarui dari versi sebelumnya
+
+```bash
+composer update semeton/kit
+```
+
+```bash
+php artisan semeton-kit:install
+```
+
+Kode, config, dan view yang sudah dipublikasikan tidak diubah. Aset juga ikut tag `laravel-assets`, sehingga terpublikasi otomatis bila `composer.json` app memanggil `@php artisan vendor:publish --tag=laravel-assets --force` di `post-update-cmd` (bawaan Laravel). Pada app seperti itu, `semeton-kit:install` cukup dijalankan sekali.
+
+## Override view
+
+Untuk mengubah markup komponen, publikasikan view-nya lalu sunting di `resources/views/vendor/sk/components`. Hapus file yang tidak diubah agar tetap mengikuti versi package:
+
+```bash
+php artisan vendor:publish --tag=semeton-kit-views
+```
+
+## AI agent
+
+`php artisan semeton-kit:install` menambahkan blok pendek `<semeton-kit-guidelines>` ke `AGENTS.md` (dibuat bila belum ada), serta ke `CLAUDE.md`, `GEMINI.md`, dan `.github/copilot-instructions.md` bila file itu sudah ada. Isi lain di file tersebut tidak diubah. Commit hasilnya agar berlaku untuk seluruh tim.
+
+Blok itu mengarahkan agent ke [`SKILL.md`](resources/boost/skills/semeton-kit/SKILL.md) di dalam `vendor`, yang berisi daftar komponen, nama ikon, dan aturan pakai. Karena dibaca langsung dari `vendor`, isinya selalu sesuai versi yang terpasang.
+
+Laravel Boost tidak wajib. Bila app memakainya, pilih `semeton/kit` saat `php artisan boost:install` (atau `boost:update`) untuk memasang panduan yang sama sebagai skill.
 
 ## Contoh pemakaian
 
